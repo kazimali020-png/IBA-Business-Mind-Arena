@@ -438,7 +438,6 @@
 </footer>
 
 <script>
-// ==================== 1. GLOBAL QUESTION IDENTITY & ORIGINAL BANK ====================
 function rotateOpts(correct, d1, d2, d3, seed) {
   const arr = [String(correct), String(d1), String(d2), String(d3)];
   const shift = Math.abs(seed) % 4;
@@ -446,7 +445,6 @@ function rotateOpts(correct, d1, d2, d3, seed) {
   for (let i = 0; i < 4; i++) options.push(arr[(i - shift + 4) % 4]);
   return { options, answer: shift };
 }
-
 function normalizeText(s) {
   return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 }
@@ -487,36 +485,26 @@ function canonicalizeQuestion(raw) {
 function buildInitialBank() {
   const bank = [];
   let n = 1;
-
   for (let i = 0; i < 180; i++) {
     const kind = i % 4;
     if (kind === 0) {
-      const cp = 200 + i * 20;
-      const pct = 10 + (i % 5) * 5;
-      const sp = cp + (cp * pct) / 100;
+      const cp = 200 + i * 20, pct = 10 + (i % 5) * 5, sp = cp + (cp * pct) / 100;
       const r = rotateOpts(`Rs. ${sp}`, `Rs. ${sp + 40}`, `Rs. ${sp - 35}`, `Rs. ${cp + pct}`, i);
       bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Commercial Math", difficulty: "Easy", question: `An item bought for Rs. ${cp} is sold at ${pct}% profit. Find the selling price.`, options: r.options, answer: r.answer, explanation: `Profit = ${pct}% of ${cp} = Rs. ${(cp*pct)/100}; SP = Rs. ${sp}.`, verified: true, source: "UKS Original Syllabus Spec" }));
     } else if (kind === 1) {
-      const x = 3 + (i % 16);
-      const a = 2 + (i % 3);
-      const b = 5 + (i % 7);
+      const x = 3 + (i % 16), a = 2 + (i % 3), b = 5 + (i % 7);
       const r = rotateOpts(String(x), String(x + 2), String(x - 1), String(x + 4), i + 1);
       bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Algebra", difficulty: "Medium", question: `Solve for x if ${a}x + ${b} = ${a * x + b}.`, options: r.options, answer: r.answer, explanation: `${a}x = ${a * x}, so x = ${x}.`, verified: true, source: "UKS Original Syllabus Spec" }));
     } else if (kind === 2) {
-      const p = 1000 + i * 50;
-      const rRate = 5 + (i % 6);
-      const t = 2 + (i % 3);
-      const si = (p * rRate * t) / 100;
+      const p = 1000 + i * 50, rRate = 5 + (i % 6), t = 2 + (i % 3), si = (p * rRate * t) / 100;
       const r = rotateOpts(`Rs. ${si}`, `Rs. ${si + 100}`, `Rs. ${si - 75}`, `Rs. ${p + si}`, i + 2);
       bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Interest & Ratios", difficulty: "Medium", question: `Compute simple interest on Rs. ${p} at ${rRate}% per year for ${t} years.`, options: r.options, answer: r.answer, explanation: `SI = (P × R × T) / 100 = Rs. ${si}.`, verified: true, source: "UKS Original Syllabus Spec" }));
     } else {
-      const side = 6 + (i % 12);
-      const area = side * side;
+      const side = 6 + (i % 12), area = side * side;
       const r = rotateOpts(`${area} sq units`, `${side * 4} sq units`, `${area + side} sq units`, `${area - 4} sq units`, i + 3);
       bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Geometry", difficulty: "Easy", question: `What is the area of a square whose side length is ${side} units?`, options: r.options, answer: r.answer, explanation: `Area of a square = side² = ${side}² = ${area} sq units.`, verified: true, source: "UKS Original Syllabus Spec" }));
     }
   }
-
   const vocab = [
     ["CANDID", "Frank", "Evasive", "Loud", "Heavy"],
     ["LUCID", "Clear", "Obscure", "Rapid", "Fragile"],
@@ -532,56 +520,27 @@ function buildInitialBank() {
   for (let i = 0; i < 140; i++) {
     if (i < 80) {
       const [w, syn, ant, d1, d2] = vocab[i % vocab.length];
-      const isAnt = i >= 40;
-      const tag = Math.floor(i / vocab.length) + 1;
+      const isAnt = i >= 40, tag = Math.floor(i / vocab.length) + 1;
       const r = rotateOpts(isAnt ? ant : syn, isAnt ? syn : ant, d1, d2, i);
-      bank.push(canonicalizeQuestion({
-        id: `UKS-ENG-${String(n++).padStart(4,"0")}`,
-        subject: "English",
-        topic: isAnt ? "Antonyms" : "Synonyms",
-        difficulty: "Medium",
-        question: `[Set ${tag}] Choose the word most nearly ${isAnt ? "OPPOSITE" : "SIMILAR"} to "${w}".`,
-        options: r.options,
-        answer: r.answer,
-        explanation: `"${w}" aligns with "${syn}" (opposite: "${ant}").`,
-        verified: true,
-        source: "UKS Original Verbal Spec"
-      }));
+      bank.push(canonicalizeQuestion({ id: `UKS-ENG-${String(n++).padStart(4,"0")}`, subject: "English", topic: isAnt ? "Antonyms" : "Synonyms", difficulty: "Medium", question: `[Set ${tag}] Choose the word most nearly ${isAnt ? "OPPOSITE" : "SIMILAR"} to "${w}".`, options: r.options, answer: r.answer, explanation: `"${w}" aligns with "${syn}" (opposite: "${ant}").`, verified: true, source: "UKS Original Verbal Spec" }));
     } else {
       const k = i - 80;
       const r = rotateOpts("are", "is", "was", "has been", k);
-      bank.push(canonicalizeQuestion({
-        id: `UKS-ENG-${String(n++).padStart(4,"0")}`,
-        subject: "English",
-        topic: "Grammar",
-        difficulty: "Easy",
-        question: `Neither the chair nor the reviewers #${k + 1} _____ absent from the session.`,
-        options: r.options,
-        answer: r.answer,
-        explanation: `With neither...nor, the verb agrees with the closer plural noun 'reviewers' -> 'are'.`,
-        verified: true,
-        source: "UKS Original Grammar Spec"
-      }));
+      bank.push(canonicalizeQuestion({ id: `UKS-ENG-${String(n++).padStart(4,"0")}`, subject: "English", topic: "Grammar", difficulty: "Easy", question: `Neither the chair nor the reviewers #${k + 1} _____ absent from the session.`, options: r.options, answer: r.answer, explanation: `With neither...nor, the verb agrees with the closer plural noun 'reviewers' -> 'are'.`, verified: true, source: "UKS Original Grammar Spec" }));
     }
   }
-
   const names = ["Ali", "Sana", "Bilal", "Hina", "Omar", "Zara"];
   for (let i = 0; i < 110; i++) {
     if (i % 2 === 0) {
-      const start = 4 + i;
-      const step = 3 + (i % 5);
-      const ans = start + step * 4;
+      const start = 4 + i, step = 3 + (i % 5), ans = start + step * 4;
       const r = rotateOpts(String(ans), String(ans + step), String(ans - 2), String(start + step * 2), i);
       bank.push(canonicalizeQuestion({ id: `UKS-RSN-${String(n++).padStart(4,"0")}`, subject: "Reasoning", topic: "Number Series", difficulty: "Easy", question: `Complete the series: ${start}, ${start+step}, ${start+2*step}, ${start+3*step}, ?`, options: r.options, answer: r.answer, explanation: `Constant increment of +${step} gives ${ans}.`, verified: true, source: "UKS Original Reasoning Spec" }));
     } else {
-      const a = names[i % names.length];
-      const b = names[(i + 1) % names.length];
-      const c = names[(i + 2) % names.length];
+      const a = names[i % names.length], b = names[(i + 1) % names.length], c = names[(i + 2) % names.length];
       const r = rotateOpts(a, b, c, "Tie", i + 1);
       bank.push(canonicalizeQuestion({ id: `UKS-RSN-${String(n++).padStart(4,"0")}`, subject: "Reasoning", topic: "Analytical Logic", difficulty: "Medium", question: `In trial #${i + 1}, ${a} ranked ahead of ${b}, and ${b} ranked ahead of ${c}. Who ranked first?`, options: r.options, answer: r.answer, explanation: `Order is ${a} > ${b} > ${c}.`, verified: true, source: "UKS Original Reasoning Spec" }));
     }
   }
-
   const econFacts = [
     ["Opportunity cost", "Value of the next best forgone alternative", "Total accounting revenue", "Fixed tax liability", "Nominal interest rate"],
     ["Inflation", "Sustained rise in general price level", "Decrease in labor supply", "Currency pegging", "Export subsidy"],
@@ -591,24 +550,11 @@ function buildInitialBank() {
   for (let i = 0; i < 90; i++) {
     const [term, def, d1, d2, d3] = econFacts[i % econFacts.length];
     const r = rotateOpts(def, d1, d2, d3, i);
-    bank.push(canonicalizeQuestion({
-      id: `UKS-ECON-${String(n++).padStart(4,"0")}`,
-      subject: "Economics & GK",
-      topic: "Core Concepts",
-      difficulty: "Easy",
-      question: `[Case ${i + 1}] In introductory economics, what best describes "${term}"?`,
-      options: r.options,
-      answer: r.answer,
-      explanation: `${term} is defined as: ${def}.`,
-      verified: true,
-      source: "UKS Original Economics Spec"
-    }));
+    bank.push(canonicalizeQuestion({ id: `UKS-ECON-${String(n++).padStart(4,"0")}`, subject: "Economics & GK", topic: "Core Concepts", difficulty: "Easy", question: `[Case ${i + 1}] In introductory economics, what best describes "${term}"?`, options: r.options, answer: r.answer, explanation: `${term} is defined as: ${def}.`, verified: true, source: "UKS Original Economics Spec" }));
   }
-
   return bank;
 }
 
-// ==================== 2. SEMANTIC DUPLICATE DETECTION & VALIDATION ====================
 function isDuplicateAgainstBank(candidate, existingBank, threshold = 0.90) {
   const c = canonicalizeQuestion(candidate);
   const cTok = tokenSet(c.question);
@@ -622,51 +568,44 @@ function isDuplicateAgainstBank(candidate, existingBank, threshold = 0.90) {
   }
   return { dup: false };
 }
-
 function validateQuestion(q) {
   return (
-    q &&
-    typeof (q.question_id || q.id) === "string" &&
-    typeof q.question === "string" && q.question.trim().length >= 8 &&
-    Array.isArray(q.options) && q.options.length === 4 &&
-    q.options.every(o => typeof o === "string" && o.trim().length > 0) &&
+    q && typeof (q.question_id || q.id) === "string" && typeof q.question === "string" && q.question.trim().length >= 8 &&
+    Array.isArray(q.options) && q.options.length === 4 && q.options.every(o => typeof o === "string" && o.trim().length > 0) &&
     Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3 &&
     typeof q.explanation === "string" && q.explanation.trim().length >= 5 &&
-    typeof q.subject === "string" && q.subject.trim().length > 0 &&
-    typeof q.topic === "string" && q.topic.trim().length > 0
+    typeof q.subject === "string" && q.subject.trim().length > 0 && typeof q.topic === "string" && q.topic.trim().length > 0
   );
 }
 
-// ==================== 3. PERSISTENT HISTORY (INDEXEDDB + LOCALSTORAGE MIRROR) ====================
 const DB_KEY = "uks_smart_mcq_v1";
 const HIST_PREFIX = "uks_history_v2::";
 const IDB_NAME = "uks_no_repeat_db";
 const IDB_STORE = "user_histories";
 const ADMIN_PIN_HASH = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92";
-
 let idbHandle = null;
+
 function openHistoryDB() {
   return new Promise(resolve => {
-    if (!("indexedDB" in window)) return resolve(null);
-    const req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = () => {
-      const db = req.result;
-      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "scopeKey" });
-    };
-    req.onsuccess = () => { idbHandle = req.result; resolve(idbHandle); };
-    req.onerror = () => resolve(null);
+    try {
+      if (!("indexedDB" in window)) return resolve(null);
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "scopeKey" });
+      };
+      req.onsuccess = () => { idbHandle = req.result; resolve(idbHandle); };
+      req.onerror = () => resolve(null);
+    } catch (_) { resolve(null); }
   });
 }
-
 function computeBankFingerprint(bank) {
   const ids = bank.map(q => q.question_id || q.id).sort();
   return `BANK_${ids.length}_${ids[0] || ""}_${ids[ids.length - 1] || ""}`;
 }
-
 function defaultProfileHistory() {
   return { seenIds: [], seenSemanticKeys: [], seenNormTexts: [], subjectStats: {}, history: [] };
 }
-
 function loadProfileHistorySync(userId, bankId) {
   const scopeKey = `${HIST_PREFIX}${userId}::${bankId}`;
   try {
@@ -675,10 +614,9 @@ function loadProfileHistorySync(userId, bankId) {
   } catch (_) {}
   return defaultProfileHistory();
 }
-
 function saveProfileHistory(userId, bankId, histObj) {
   const scopeKey = `${HIST_PREFIX}${userId}::${bankId}`;
-  localStorage.setItem(scopeKey, JSON.stringify(histObj));
+  try { localStorage.setItem(scopeKey, JSON.stringify(histObj)); } catch (_) {}
   if (idbHandle) {
     try {
       const tx = idbHandle.transaction(IDB_STORE, "readwrite");
@@ -686,7 +624,6 @@ function saveProfileHistory(userId, bankId, histObj) {
     } catch (_) {}
   }
 }
-
 async function hydrateProfileFromIDB(userId, bankId) {
   if (!idbHandle) await openHistoryDB();
   if (!idbHandle) return;
@@ -706,7 +643,7 @@ async function hydrateProfileFromIDB(userId, bankId) {
             history: local.history.length ? local.history : (req.result.history || [])
           };
           state.profile = merged;
-          localStorage.setItem(scopeKey, JSON.stringify(merged));
+          try { localStorage.setItem(scopeKey, JSON.stringify(merged)); } catch (_) {}
           refreshKPIs();
         }
         resolve();
@@ -715,38 +652,21 @@ async function hydrateProfileFromIDB(userId, bankId) {
     } catch (_) { resolve(); }
   });
 }
-
 function defaultState() {
   const bank = buildInitialBank();
   const userId = "guest_default";
   const bankId = computeBankFingerprint(bank);
-  return {
-    userId,
-    bank,
-    bookmarks: [],
-    lastResult: null,
-    theme: "light",
-    lang: "en",
-    profile: loadProfileHistorySync(userId, bankId)
-  };
+  return { userId, bank, bookmarks: [], lastResult: null, theme: "light", lang: "en", profile: loadProfileHistorySync(userId, bankId) };
 }
-
-let state = loadState();
 function loadState() {
+  const fallback = defaultState();
   try {
     const raw = JSON.parse(localStorage.getItem(DB_KEY));
     if (raw && Array.isArray(raw.bank) && raw.bank.length >= 500) {
       const bank = raw.bank.map(canonicalizeQuestion);
       const userId = raw.userId || "guest_default";
       const bankId = computeBankFingerprint(bank);
-      const legacySeen = Array.isArray(raw.seenIds) ? raw.seenIds : [];
       const loadedProfile = loadProfileHistorySync(userId, bankId);
-      const mergedProfile = {
-        ...loadedProfile,
-        seenIds: [...new Set([...loadedProfile.seenIds, ...legacySeen])],
-        subjectStats: Object.keys(loadedProfile.subjectStats || {}).length ? loadedProfile.subjectStats : (raw.subjectStats || {}),
-        history: loadedProfile.history.length ? loadedProfile.history : (raw.history || [])
-      };
       return {
         userId,
         bank,
@@ -754,27 +674,26 @@ function loadState() {
         lastResult: raw.lastResult || null,
         theme: raw.theme || "light",
         lang: raw.lang || "en",
-        profile: mergedProfile
+        profile: loadedProfile
       };
     }
   } catch (_) {}
-  return defaultState();
+  return fallback;
 }
+let state = loadState();
+if (!Array.isArray(state.bank) || state.bank.length < 500) state = defaultState();
 
 function saveState() {
   const bankId = computeBankFingerprint(state.bank);
   saveProfileHistory(state.userId, bankId, state.profile);
-  localStorage.setItem(DB_KEY, JSON.stringify({
-    userId: state.userId,
-    bank: state.bank,
-    bookmarks: state.bookmarks,
-    lastResult: state.lastResult,
-    theme: state.theme,
-    lang: state.lang
-  }));
+  try {
+    localStorage.setItem(DB_KEY, JSON.stringify({
+      userId: state.userId, bank: state.bank, bookmarks: state.bookmarks,
+      lastResult: state.lastResult, theme: state.theme, lang: state.lang
+    }));
+  } catch (_) {}
   refreshKPIs();
 }
-
 async function switchLearnerProfile(newUser) {
   const clean = String(newUser || "guest_default").trim() || "guest_default";
   state.userId = clean;
@@ -784,7 +703,6 @@ async function switchLearnerProfile(newUser) {
   saveState();
   showToast(`Switched history profile to "${clean}".`);
 }
-
 function showToast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
@@ -792,26 +710,15 @@ function showToast(msg) {
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3600);
 }
-
 async function sha256Hex(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// ==================== 4. UI, THEME & BILINGUAL SUPPORT ====================
 const I18N = {
-  en: {
-    brand: "UKS Academy – Learn, Practice, Test & Succeed",
-    heroTitle: "UKS Academy – Learn, Practice, Test & Succeed",
-    heroSub: "Copyright-safe, independently authored MCQs with permanent duplicate detection, never-repeat history tracking, randomized options, bilingual support, and full analytics."
-  },
-  ur: {
-    brand: "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں",
-    heroTitle: "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں",
-    heroSub: "کاپی رائٹ سے محفوظ، خود تحریر کردہ MCQs، خودکار ڈپلیکیٹ چیک، غیر متکرر سوالات، بے ترتیب آپشنز اور مکمل تجزیاتی رپورٹ۔"
-  }
+  en: { brand: "UKS Academy – Learn, Practice, Test & Succeed", heroTitle: "UKS Academy – Learn, Practice, Test & Succeed", heroSub: "Copyright-safe, independently authored MCQs with permanent duplicate detection, never-repeat history tracking, randomized options, bilingual support, and full analytics." },
+  ur: { brand: "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں", heroTitle: "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں", heroSub: "کاپی رائٹ سے محفوظ، خود تحریر کردہ MCQs، خودکار ڈپلیکیٹ چیک، غیر متکرر سوالات، بے ترتیب آپشنز اور مکمل تجزیاتی رپورٹ۔" }
 };
-
 function applyLang() {
   const isUr = state.lang === "ur";
   document.documentElement.lang = isUr ? "ur" : "en";
@@ -821,10 +728,7 @@ function applyLang() {
   document.getElementById("t-hero-sub").textContent = I18N[state.lang].heroSub;
 }
 function toggleLang() { state.lang = state.lang === "en" ? "ur" : "en"; saveState(); applyLang(); }
-function applyTheme() {
-  document.documentElement.dataset.theme = state.theme;
-  document.getElementById("btn-theme").textContent = state.theme === "dark" ? "Light" : "Dark";
-}
+function applyTheme() { document.documentElement.dataset.theme = state.theme; document.getElementById("btn-theme").textContent = state.theme === "dark" ? "Light" : "Dark"; }
 function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
 
 function go(view) {
@@ -837,7 +741,6 @@ function go(view) {
   if (view === "admin") renderAdminTable();
   if (view === "qa") runAllQATests();
 }
-
 function refreshKPIs() {
   let att = 0, cor = 0;
   Object.values(state.profile.subjectStats || {}).forEach(s => { att += s.attempted; cor += s.correct; });
@@ -846,7 +749,6 @@ function refreshKPIs() {
   document.getElementById("k-acc").textContent = att ? Math.round((cor / att) * 100) + "%" : "0%";
   document.getElementById("k-bm").textContent = state.bookmarks.length;
 }
-
 function populateSubjects() {
   const subs = [...new Set(state.bank.map(q => q.subject))];
   const sel = document.getElementById("cfg-subject");
@@ -855,35 +757,22 @@ function populateSubjects() {
   if (subs.includes(cur)) sel.value = cur;
   populateTopics();
 }
-
 function populateTopics() {
   const sub = document.getElementById("cfg-subject").value;
   const pool = sub === "ALL" ? state.bank : state.bank.filter(q => q.subject === sub);
   const tops = [...new Set(pool.map(q => q.topic))];
   document.getElementById("cfg-topic").innerHTML = `<option value="ALL">All Topics</option>` + tops.map(t => `<option value="${t}">${t}</option>`).join("");
 }
-
 function renderSubjectCards() {
   const subs = [...new Set(state.bank.map(q => q.subject))];
   const wrap = document.getElementById("subject-cards");
-  wrap.innerHTML = "";
-  subs.forEach(s => {
+  wrap.innerHTML = subs.map(s => {
     const cnt = state.bank.filter(q => q.subject === s).length;
     const st = (state.profile.subjectStats || {})[s] || { attempted: 0, correct: 0 };
     const acc = st.attempted ? Math.round((st.correct / st.attempted) * 100) : 0;
-    wrap.innerHTML += `
-      <div class="card">
-        <div>
-          <span class="badge">${cnt} MCQs</span>
-          <span class="badge ok">${acc}% Acc</span>
-          <h3>${s}</h3>
-          <p>Attempted: ${st.attempted} &bull; Correct: ${st.correct}</p>
-        </div>
-        <button class="btn" onclick="quickSubjectTest('${s}')">Start ${s} Test</button>
-      </div>`;
-  });
+    return `<div class="card"><div><span class="badge">${cnt} MCQs</span><span class="badge ok">${acc}% Acc</span><h3>${s}</h3><p>Attempted: ${st.attempted} &bull; Correct: ${st.correct}</p></div><button class="btn" onclick="quickSubjectTest('${s}')">Start ${s} Test</button></div>`;
+  }).join("");
 }
-
 function quickSubjectTest(sub) {
   document.getElementById("cfg-mode").value = "subject";
   document.getElementById("cfg-subject").value = sub;
@@ -891,181 +780,87 @@ function quickSubjectTest(sub) {
   startConfiguredTest();
 }
 
-// ==================== 5. STRICT NO-REPEAT TEST ENGINE ====================
 function shuffleArr(arr) {
   const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-
 function randomizeQuestionOptions(q) {
   const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
   const shuffled = shuffleArr(indexed);
-  return {
-    ...q,
-    sessionOptions: shuffled.map(x => x.text),
-    sessionAnswer: shuffled.findIndex(x => x.origIdx === q.answer)
-  };
+  return { ...q, sessionOptions: shuffled.map(x => x.text), sessionAnswer: shuffled.findIndex(x => x.origIdx === q.answer) };
 }
-
 function selectEligibleQuestions(bank, profile, { subject = "ALL", topic = "ALL", mode = "practice", count = 20, sessionSeenIds = new Set() }) {
   let categoryPool = bank.map(canonicalizeQuestion);
   if (subject !== "ALL") categoryPool = categoryPool.filter(q => q.subject === subject);
   if (topic !== "ALL") categoryPool = categoryPool.filter(q => q.topic === topic);
-
-  // Deduplicate category pool by question_id and semantic_key
-  const uniquePool = [];
-  const seenInPoolIds = new Set();
-  const seenInPoolSem = new Set();
+  const uniquePool = [], seenInPoolIds = new Set(), seenInPoolSem = new Set();
   for (const q of categoryPool) {
     if (seenInPoolIds.has(q.question_id) || seenInPoolSem.has(q.semantic_key)) continue;
-    seenInPoolIds.add(q.question_id);
-    seenInPoolSem.add(q.semantic_key);
-    uniquePool.push(q);
+    seenInPoolIds.add(q.question_id); seenInPoolSem.add(q.semantic_key); uniquePool.push(q);
   }
-
-  const histIds = new Set(profile.seenIds || []);
-  const histSem = new Set(profile.seenSemanticKeys || []);
-  const histNorm = new Set(profile.seenNormTexts || []);
+  const histIds = new Set(profile.seenIds || []), histSem = new Set(profile.seenSemanticKeys || []), histNorm = new Set(profile.seenNormTexts || []);
   const histTokens = (profile.seenNormTexts || []).map(t => tokenSet(t));
-
-  if (mode === "revision") {
-    return shuffleArr(uniquePool.filter(q => histIds.has(q.question_id) && !sessionSeenIds.has(q.question_id))).slice(0, count);
-  }
-
+  if (mode === "revision") return shuffleArr(uniquePool.filter(q => histIds.has(q.question_id) && !sessionSeenIds.has(q.question_id))).slice(0, count);
   let eligible = uniquePool.filter(q => {
-    if (sessionSeenIds.has(q.question_id)) return false;
-    if (histIds.has(q.question_id)) return false;
-    if (histSem.has(q.semantic_key)) return false;
-    if (histNorm.has(q.normalized_text)) return false;
+    if (sessionSeenIds.has(q.question_id) || histIds.has(q.question_id) || histSem.has(q.semantic_key) || histNorm.has(q.normalized_text)) return false;
     const qTok = tokenSet(q.question);
-    for (const prevTok of histTokens) {
-      if (jaccard(qTok, prevTok) >= 0.85) return false;
-    }
+    for (const prevTok of histTokens) { if (jaccard(qTok, prevTok) >= 0.85) return false; }
     return true;
   });
-
   if (mode === "weak") {
-    const weakSubs = Object.entries(profile.subjectStats || {})
-      .filter(([, v]) => v.attempted >= 3 && v.correct / v.attempted < 0.65)
-      .map(([k]) => k);
-    if (weakSubs.length) {
-      const weakFiltered = eligible.filter(q => weakSubs.includes(q.subject));
-      if (weakFiltered.length) eligible = weakFiltered;
-    }
+    const weakSubs = Object.entries(profile.subjectStats || {}).filter(([, v]) => v.attempted >= 3 && v.correct / v.attempted < 0.65).map(([k]) => k);
+    if (weakSubs.length) { const wf = eligible.filter(q => weakSubs.includes(q.subject)); if (wf.length) eligible = wf; }
   }
-
-  // Never silently recycle old questions
   return shuffleArr(eligible).slice(0, count);
 }
-
 function markQuestionSeenImmediate(q) {
-  const canon = canonicalizeQuestion(q);
-  const p = state.profile;
+  const canon = canonicalizeQuestion(q), p = state.profile;
   if (!p.seenIds.includes(canon.question_id)) p.seenIds.push(canon.question_id);
   if (!p.seenSemanticKeys.includes(canon.semantic_key)) p.seenSemanticKeys.push(canon.semantic_key);
   if (!p.seenNormTexts.includes(canon.normalized_text)) p.seenNormTexts.push(canon.normalized_text);
   saveState();
 }
 
-let quiz = {
-  mode: "practice",
-  title: "Practice",
-  items: [],
-  picks: {},
-  idx: 0,
-  instant: false,
-  timed: false,
-  seconds: 0,
-  elapsed: 0,
-  timer: null,
-  sessionSeenIds: new Set()
-};
-
+let quiz = { mode: "practice", title: "Practice", items: [], picks: {}, idx: 0, instant: false, timed: false, seconds: 0, elapsed: 0, timer: null, sessionSeenIds: new Set() };
 function startConfiguredTest() {
-  const mode = document.getElementById("cfg-mode").value;
-  const subject = document.getElementById("cfg-subject").value;
-  const topic = document.getElementById("cfg-topic").value;
-  const timing = document.getElementById("cfg-timing").value;
-  const count = parseInt(document.getElementById("cfg-count").value, 10) || 20;
-
+  const mode = document.getElementById("cfg-mode").value, subject = document.getElementById("cfg-subject").value, topic = document.getElementById("cfg-topic").value;
+  const timing = document.getElementById("cfg-timing").value, count = parseInt(document.getElementById("cfg-count").value, 10) || 20;
   const sessionSeenIds = new Set();
   const picked = selectEligibleQuestions(state.bank, state.profile, { subject, topic, mode, count, sessionSeenIds });
-
   if (!picked.length) {
     const msg = "All available unique questions have been completed. Please add new questions or choose Revision Mode.";
-    showToast(msg);
-    alert(msg);
-    return;
+    showToast(msg); alert(msg); return;
   }
-
   const selected = picked.map(randomizeQuestionOptions);
   const isTimed = timing === "timed" || mode === "mock" || mode === "daily";
-
-  quiz = {
-    mode,
-    title: `${mode.toUpperCase()} Test`,
-    items: selected,
-    picks: {},
-    idx: 0,
-    instant: mode === "practice",
-    timed: isTimed,
-    seconds: selected.length * 60,
-    elapsed: 0,
-    timer: null,
-    sessionSeenIds
-  };
-
+  quiz = { mode, title: `${mode.toUpperCase()} Test`, items: selected, picks: {}, idx: 0, instant: mode === "practice", timed: isTimed, seconds: selected.length * 60, elapsed: 0, timer: null, sessionSeenIds };
   clearInterval(quiz.timer);
   const tEl = document.getElementById("q-timer");
   if (isTimed) {
-    tEl.style.display = "inline-block";
-    drawTimer();
-    quiz.timer = setInterval(() => {
-      quiz.elapsed++;
-      quiz.seconds--;
-      drawTimer();
-      if (quiz.seconds <= 0) { clearInterval(quiz.timer); finishTest(); }
-    }, 1000);
+    tEl.style.display = "inline-block"; drawTimer();
+    quiz.timer = setInterval(() => { quiz.elapsed++; quiz.seconds--; drawTimer(); if (quiz.seconds <= 0) { clearInterval(quiz.timer); finishTest(); } }, 1000);
   } else {
-    tEl.style.display = "none";
-    quiz.timer = setInterval(() => { quiz.elapsed++; }, 1000);
+    tEl.style.display = "none"; quiz.timer = setInterval(() => { quiz.elapsed++; }, 1000);
   }
-
-  go("quiz");
-  drawQuestion();
-  drawNav();
+  go("quiz"); drawQuestion(); drawNav();
 }
-
 function startBookmarkTest() {
   const items = state.bank.filter(q => state.bookmarks.includes(q.question_id || q.id)).map(randomizeQuestionOptions);
   if (!items.length) return showToast("No bookmarked questions yet.");
   quiz = { mode: "bookmarks", title: "Bookmarked Revision", items, picks: {}, idx: 0, instant: true, timed: false, seconds: 0, elapsed: 0, timer: setInterval(() => quiz.elapsed++, 1000), sessionSeenIds: new Set() };
-  document.getElementById("q-timer").style.display = "none";
-  go("quiz");
-  drawQuestion();
-  drawNav();
+  document.getElementById("q-timer").style.display = "none"; go("quiz"); drawQuestion(); drawNav();
 }
-
 function drawTimer() {
-  const m = Math.floor(Math.max(0, quiz.seconds) / 60);
-  const s = Math.max(0, quiz.seconds) % 60;
+  const m = Math.floor(Math.max(0, quiz.seconds) / 60), s = Math.max(0, quiz.seconds) % 60;
   const el = document.getElementById("q-timer");
   el.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
   el.classList.toggle("low", quiz.seconds < 120);
 }
-
 function drawQuestion() {
-  const q = quiz.items[quiz.idx];
-  const qid = q.question_id || q.id;
+  const q = quiz.items[quiz.idx], qid = q.question_id || q.id;
   quiz.sessionSeenIds.add(qid);
-  if (quiz.mode !== "revision" && quiz.mode !== "bookmarks") {
-    markQuestionSeenImmediate(q);
-  }
-
+  if (quiz.mode !== "revision" && quiz.mode !== "bookmarks") markQuestionSeenImmediate(q);
   const letters = ["A", "B", "C", "D"];
   document.getElementById("q-title").textContent = quiz.title;
   document.getElementById("q-sub").textContent = `${quiz.idx + 1} / ${quiz.items.length}`;
@@ -1074,113 +869,157 @@ function drawQuestion() {
   document.getElementById("q-meta-right").textContent = `${qid} • ${q.difficulty}`;
   document.getElementById("q-prompt").textContent = q.question;
   document.getElementById("btn-bm").textContent = state.bookmarks.includes(qid) ? "Bookmarked ★" : "Bookmark";
-
-  const opts = document.getElementById("q-opts");
-  opts.innerHTML = "";
-  const pick = quiz.picks[quiz.idx];
-  const answered = pick !== undefined;
-
+  const opts = document.getElementById("q-opts"); opts.innerHTML = "";
+  const pick = quiz.picks[quiz.idx], answered = pick !== undefined;
   q.sessionOptions.forEach((txt, i) => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    if (quiz.instant && answered) {
-      if (i === q.sessionAnswer) b.classList.add("right");
-      else if (i === pick) b.classList.add("wrong");
-    } else if (i === pick) {
-      b.classList.add("picked");
-    }
+    const b = document.createElement("button"); b.className = "opt";
+    if (quiz.instant && answered) { if (i === q.sessionAnswer) b.classList.add("right"); else if (i === pick) b.classList.add("wrong"); }
+    else if (i === pick) b.classList.add("picked");
     b.innerHTML = `<span class="key">${letters[i]}</span><span>${txt}</span>`;
     b.onclick = () => { quiz.picks[quiz.idx] = i; drawQuestion(); drawNav(); };
     opts.appendChild(b);
   });
-
-  const exp = document.getElementById("q-exp");
-  const expBtn = document.getElementById("btn-exp");
-  if (quiz.instant && answered) {
-    exp.style.display = "block";
-    exp.innerHTML = `<strong>Explanation:</strong> ${q.explanation}`;
-    expBtn.style.display = "none";
-  } else {
-    exp.style.display = "none";
-    expBtn.style.display = quiz.instant ? "inline-flex" : "none";
-  }
-
+  const exp = document.getElementById("q-exp"), expBtn = document.getElementById("btn-exp");
+  if (quiz.instant && answered) { exp.style.display = "block"; exp.innerHTML = `<strong>Explanation:</strong> ${q.explanation}`; expBtn.style.display = "none"; }
+  else { exp.style.display = "none"; expBtn.style.display = quiz.instant ? "inline-flex" : "none"; }
   document.getElementById("btn-prev").disabled = quiz.idx === 0;
   document.getElementById("btn-next").textContent = quiz.idx === quiz.items.length - 1 ? "Submit Test" : "Next →";
 }
-
-function revealExp() {
-  const el = document.getElementById("q-exp");
-  el.style.display = el.style.display === "none" ? "block" : "none";
-  el.innerHTML = `<strong>Explanation:</strong> ${quiz.items[quiz.idx].explanation}`;
-}
-
-function toggleBookmarkCurrent() {
-  const id = quiz.items[quiz.idx].question_id || quiz.items[quiz.idx].id;
-  const i = state.bookmarks.indexOf(id);
-  if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(id);
-  saveState();
-  drawQuestion();
-}
-
-function moveQuiz(d) {
-  const n = quiz.idx + d;
-  if (n >= quiz.items.length) return finishTest();
-  if (n >= 0) { quiz.idx = n; drawQuestion(); drawNav(); }
-}
-
+function revealExp() { const el = document.getElementById("q-exp"); el.style.display = el.style.display === "none" ? "block" : "none"; el.innerHTML = `<strong>Explanation:</strong> ${quiz.items[quiz.idx].explanation}`; }
+function toggleBookmarkCurrent() { const id = quiz.items[quiz.idx].question_id || quiz.items[quiz.idx].id; const i = state.bookmarks.indexOf(id); if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(id); saveState(); drawQuestion(); }
+function moveQuiz(d) { const n = quiz.idx + d; if (n >= quiz.items.length) return finishTest(); if (n >= 0) { quiz.idx = n; drawQuestion(); drawNav(); } }
 function drawNav() {
   const grid = document.getElementById("q-nav");
-  grid.innerHTML = "";
-  quiz.items.forEach((q, i) => {
-    const b = document.createElement("button");
-    b.className = "n-btn";
-    b.textContent = i + 1;
-    if (i === quiz.idx) b.classList.add("cur");
-    const p = quiz.picks[i];
-    if (p !== undefined) b.classList.add(quiz.instant ? (p === q.sessionAnswer ? "right" : "wrong") : "done");
-    b.onclick = () => { quiz.idx = i; drawQuestion(); drawNav(); };
-    grid.appendChild(b);
-  });
+  grid.innerHTML = quiz.items.map((q, i) => {
+    const cls = ["n-btn"]; if (i === quiz.idx) cls.push("cur");
+    const p = quiz.picks[i]; if (p !== undefined) cls.push(quiz.instant ? (p === q.sessionAnswer ? "right" : "wrong") : "done");
+    return `<button class="${cls.join(" ")}" onclick="quiz.idx=${i};drawQuestion();drawNav();">${i + 1}</button>`;
+  }).join("");
 }
-
-// ==================== 6. RESULTS, PERSISTENCE & BACKUP ====================
 function finishTest() {
   clearInterval(quiz.timer);
   let correct = 0, incorrect = 0, unattempted = 0;
-  const subMap = {};
-  const stats = state.profile.subjectStats;
-
+  const subMap = {}, stats = state.profile.subjectStats;
   quiz.items.forEach((q, i) => {
-    const qid = q.question_id || q.id;
     if (quiz.mode !== "revision" && quiz.mode !== "bookmarks") markQuestionSeenImmediate(q);
     if (!subMap[q.subject]) subMap[q.subject] = { att: 0, cor: 0 };
     if (!stats[q.subject]) stats[q.subject] = { attempted: 0, correct: 0 };
     const p = quiz.picks[i];
-    if (p === undefined) {
-      unattempted++;
-    } else {
-      subMap[q.subject].att++;
-      stats[q.subject].attempted++;
-      if (p === q.sessionAnswer) {
-        correct++;
-        subMap[q.subject].cor++;
-        stats[q.subject].correct++;
-      } else {
-        incorrect++;
-      }
-    }
-    void qid;
+    if (p === undefined) unattempted++;
+    else { subMap[q.subject].att++; stats[q.subject].attempted++; if (p === q.sessionAnswer) { correct++; subMap[q.subject].cor++; stats[q.subject].correct++; } else incorrect++; }
   });
+  const total = quiz.items.length, pct = total ? Math.round((correct / total) * 100) : 0, timeStr = `${Math.floor(quiz.elapsed / 60)}m ${quiz.elapsed % 60}s`;
+  const report = { userId: state.userId, date: new Date().toLocaleString(), mode: quiz.title, total, correct, incorrect, unattempted, pct, timeStr, items: quiz.items.map((q, i) => ({ question_id: q.question_id || q.id, subject: q.subject, topic: q.topic, question: q.question, options: q.sessionOptions, answer: q.sessionAnswer, pick: quiz.picks[i], explanation: q.explanation })) };
+  state.lastResult = report;
+  state.profile.history.unshift({ date: report.date, mode: report.mode, score: `${correct}/${total} (${pct}%)`, time: timeStr });
+  state.profile.history = state.profile.history.slice(0, 50);
+  saveState();
+  document.getElementById("r-pct").textContent = `${pct}%`;
+  document.getElementById("r-summary").textContent = `User: ${state.userId} • Total: ${total} • Correct: ${correct} • Incorrect: ${incorrect} • Unattempted: ${unattempted} • Marks: ${correct}/${total} • Time: ${timeStr}`;
+  const weak = Object.entries(subMap).filter(([, v]) => v.att > 0 && v.cor / v.att < 0.65).map(([k]) => k);
+  document.getElementById("r-advice").textContent = weak.length ? `Prioritize Weak-Area Practice in: ${weak.join(", ")}.` : "Strong balance across subjects.";
+  document.getElementById("r-subj-body").innerHTML = Object.entries(subMap).map(([s, v]) => `<tr><td><strong>${s}</strong></td><td>${v.att}</td><td>${v.cor}</td><td>${v.att ? Math.round((v.cor/v.att)*100) : 0}%</td></tr>`).join("");
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("r-review").style.display = "none";
+  document.getElementById("r-review").innerHTML = report.items.map((it, idx) => {
+    const ok = it.pick === it.answer;
+    return `<div class="card"><div><span class="badge ${ok ? "ok" : "gold"}">${ok ? "Correct" : (it.pick === undefined ? "Unattempted" : "Incorrect")}</span><small style="color:var(--muted);">Q${idx+1} • ${it.question_id}</small><h3 style="margin-top:0.3rem;">${it.question}</h3><p>Your Answer: <strong>${it.pick !== undefined ? letters[it.pick] + ". " + it.options[it.pick] : "None"}</strong></p><p style="color:var(--ok);">Correct: <strong>${letters[it.answer]}. ${it.options[it.answer]}</strong></p><p style="margin-top:0.35rem;"><strong>Explanation:</strong> ${it.explanation}</p></div></div>`;
+  }).join("");
+  go("results");
+}
+function toggleReviewBox() { const el = document.getElementById("r-review"); el.style.display = el.style.display === "none" ? "flex" : "none"; }
+function downloadFile(name, content, type) { const blob = new Blob([content], { type }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href); }
+function exportLastResultJSON() { if (!state.lastResult) return showToast("No result available."); downloadFile("uks-result.json", JSON.stringify(state.lastResult, null, 2), "application/json"); }
+function backupAllData() { downloadFile(`uks-academy-backup-${state.userId}.json`, JSON.stringify(state, null, 2), "application/json"); }
+function restoreAllData(ev) {
+  const file = ev.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!Array.isArray(parsed.bank) || parsed.bank.length < 1) return showToast("Invalid backup file.");
+      parsed.bank = parsed.bank.map(canonicalizeQuestion);
+      state = { ...defaultState(), ...parsed, profile: { ...defaultProfileHistory(), ...(parsed.profile || {}) } };
+      saveState(); applyLang(); applyTheme(); renderProgress(); showToast("Backup restored.");
+    } catch (_) { showToast("Could not parse JSON."); }
+  };
+  reader.readAsText(file);
+}
+function clearHistoryOnly() { if (!confirm(`Clear seen history and test records for "${state.userId}"?`)) return; state.profile = defaultProfileHistory(); saveState(); renderProgress(); }
+function renderProgress() {
+  document.getElementById("p-subj-body").innerHTML = Object.entries(state.profile.subjectStats || {}).map(([s, v]) => `<tr><td><strong>${s}</strong></td><td>${v.attempted}</td><td>${v.correct}</td><td>${v.attempted ? Math.round((v.correct/v.attempted)*100) : 0}%</td></tr>`).join("");
+  const hist = state.profile.history || [];
+  document.getElementById("p-hist-body").innerHTML = hist.length ? hist.map(h => `<tr><td>${h.date}</td><td>${h.mode}</td><td>${h.score}</td><td>${h.time}</td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">No tests recorded yet.</td></tr>`;
+}
+function renderBookmarks() {
+  const list = state.bank.filter(q => state.bookmarks.includes(q.question_id || q.id));
+  document.getElementById("bm-list").innerHTML = list.length ? list.map(q => `<div class="card"><div><span class="badge">${q.subject}</span><h3>${q.question}</h3><p>${q.explanation}</p></div><button class="btn sm outline" onclick="removeBm('${q.question_id || q.id}')">Remove</button></div>`).join("") : `<p style="color:var(--muted);">No bookmarks saved.</p>`;
+}
+function removeBm(id) { state.bookmarks = state.bookmarks.filter(x => x !== id); saveState(); renderBookmarks(); }
 
-  const total = quiz.items.length;
-  const pct = total ? Math.round((correct / total) * 100) : 0;
-  const timeStr = `${Math.floor(quiz.elapsed / 60)}m ${quiz.elapsed % 60}s`;
+let adminUnlocked = false;
+async function unlockAdmin() {
+  const h = await sha256Hex(document.getElementById("admin-pin").value.trim());
+  if (h !== ADMIN_PIN_HASH) return showToast("Invalid Admin PIN.");
+  adminUnlocked = true; document.getElementById("admin-gate").style.display = "none"; document.getElementById("admin-panel").style.display = "block"; renderAdminTable();
+}
+function lockAdmin() { adminUnlocked = false; document.getElementById("admin-pin").value = ""; document.getElementById("admin-panel").style.display = "none"; document.getElementById("admin-gate").style.display = "block"; }
+function saveAdminQuestion() {
+  if (!adminUnlocked) return;
+  const q = canonicalizeQuestion({ id: `UKS-ADM-${Date.now().toString().slice(-6)}`, subject: document.getElementById("adm-subj").value.trim(), topic: document.getElementById("adm-topic").value.trim(), difficulty: document.getElementById("adm-diff").value, question: document.getElementById("adm-q").value.trim(), options: [0,1,2,3].map(i => document.getElementById("adm-o"+i).value.trim()), answer: parseInt(document.getElementById("adm-ans").value, 10), explanation: document.getElementById("adm-exp").value.trim(), verified: true, source: "UKS Admin Entry" });
+  if (!validateQuestion(q)) return showToast("Complete all fields and 4 options.");
+  const dup = isDuplicateAgainstBank(q, state.bank);
+  if (dup.dup) return showToast(`Rejected: ${dup.reason}`);
+  state.bank.unshift(q); saveState(); renderAdminTable(); showToast("Question verified and added.");
+}
+function importQuestions() {
+  if (!adminUnlocked) return;
+  const raw = document.getElementById("adm-import-txt").value.trim(); if (!raw) return;
+  let items = [];
+  try {
+    if (raw.startsWith("[")) items = JSON.parse(raw);
+    else items = raw.split(/\r?\n/).filter(Boolean).map(line => { const c = line.split(",").map(s => s.trim()); return { subject: c[0], topic: c[1], difficulty: c[2] || "Medium", question: c[3], options: [c[4],c[5],c[6],c[7]], answer: parseInt(c[8], 10), explanation: c[9] }; });
+  } catch (_) { return showToast("Invalid CSV/JSON format."); }
+  let added = 0, skipped = 0;
+  items.forEach((it, idx) => {
+    const q = canonicalizeQuestion({ ...it, id: it.id || it.question_id || `UKS-IMP-${Date.now()}-${idx}`, verified: true, source: "UKS Bulk Import" });
+    if (!validateQuestion(q) || isDuplicateAgainstBank(q, state.bank).dup) { skipped++; return; }
+    state.bank.unshift(q); added++;
+  });
+  saveState(); renderAdminTable(); showToast(`Imported ${added}, skipped ${skipped}.`);
+}
+function deleteAdminQuestion(id) { if (!adminUnlocked) return; state.bank = state.bank.filter(q => (q.question_id || q.id) !== id); saveState(); renderAdminTable(); }
+function exportBankJSON() { downloadFile("uks-question-bank.json", JSON.stringify(state.bank, null, 2), "application/json"); }
+function exportHistoryCSV() { const hist = state.profile.history || []; downloadFile("uks-test-report.csv", ["Date,Mode,Score,Time", ...hist.map(h => `"${h.date}","${h.mode}","${h.score}","${h.time}"`)].join("\n"), "text/csv"); }
+function renderAdminTable() {
+  document.getElementById("adm-q-body").innerHTML = state.bank.slice(0, 25).map(q => { const qid = q.question_id || q.id; return `<tr><td>${qid}</td><td>${q.subject}</td><td>${q.topic}</td><td>${q.question}</td><td><button class="btn sm danger" onclick="deleteAdminQuestion('${qid}')">Delete</button></td></tr>`; }).join("");
+}
 
-  const report = {
-    userId: state.userId,
-    date: new Date().toLocaleString(),
-    mode: quiz.title,
-    total, correct, incorrect, unattempted, pct, timeStr,
-    items: quiz.items.map((q, i) => ({
-      question_id: q.question_id || q.id, subject: q.subject
+function runAllQATests() {
+  const rows = [];
+  const schemaOk = state.bank.every(validateQuestion);
+  rows.push({ name: "Bank ≥ 500 & Canonical Schema", pass: state.bank.length >= 500 && schemaOk, detail: `Count: ${state.bank.length}, Valid: ${schemaOk}` });
+  const sim100 = defaultProfileHistory(), batch100 = [];
+  for (let b = 0; b < 5; b++) { const pick = selectEligibleQuestions(state.bank, sim100, { mode: "random", count: 20, sessionSeenIds: new Set() }); pick.forEach(q => { sim100.seenIds.push(q.question_id); sim100.seenSemanticKeys.push(q.semantic_key); sim100.seenNormTexts.push(q.normalized_text); batch100.push(q.question_id); }); }
+  rows.push({ name: "100 Consecutive No-Repeat Test", pass: batch100.length === 100 && new Set(batch100).size === 100, detail: `Unique IDs: ${new Set(batch100).size}/100` });
+  const sim500 = defaultProfileHistory(), batch500 = [];
+  for (let b = 0; b < 10; b++) { const pick = selectEligibleQuestions(state.bank, sim500, { mode: "random", count: 50, sessionSeenIds: new Set() }); pick.forEach(q => { sim500.seenIds.push(q.question_id); sim500.seenSemanticKeys.push(q.semantic_key); sim500.seenNormTexts.push(q.normalized_text); batch500.push(q.question_id); }); }
+  rows.push({ name: "500 Consecutive No-Repeat Test", pass: batch500.length === 500 && new Set(batch500).size === 500, detail: `Unique IDs: ${new Set(batch500).size}/500` });
+  document.getElementById("qa-body").innerHTML = rows.map(r => `<tr><td><strong>${r.name}</strong></td><td><span class="badge ${r.pass ? "ok" : "gold"}">${r.pass ? "PASS" : "FAIL"}</span></td><td>${r.detail}</td></tr>`).join("");
+}
+
+(async function boot() {
+  try {
+    if (!Array.isArray(state.bank) || state.bank.length < 500) state = defaultState();
+    document.getElementById("cfg-user").value = state.userId;
+    applyLang(); applyTheme(); populateSubjects(); renderSubjectCards(); refreshKPIs();
+    await hydrateProfileFromIDB(state.userId, computeBankFingerprint(state.bank));
+  } catch (err) {
+    state = defaultState();
+    populateSubjects(); renderSubjectCards(); refreshKPIs();
+    showToast("Recovered bank automatically.");
+  }
+})();
+</script>
+</body>
+</html>
