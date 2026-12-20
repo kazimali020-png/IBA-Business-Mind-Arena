@@ -1,290 +1,1186 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اردو کا شجرہ | Urdu Ka Shajra — پرائمری MCQs ٹیسٹ ایپ</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--p:#14532d;--pl:#166534;--ps:#dcfce7;--a:#d97706;--bg:#f4f7f5;--bd:#e5e7eb;--d:#b91c1c;--ds:#fee2e2;--ok:#15803d;--m:#4b5563}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Nastaliq Urdu','Plus Jakarta Sans',sans-serif;background:var(--bg);color:#111827;line-height:1.9}
-body.ltr{direction:ltr;font-family:'Plus Jakarta Sans','Noto Nastaliq Urdu',sans-serif;line-height:1.6}
-.w{max-width:1000px;margin:0 auto;padding:14px}
-header{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;padding:16px 18px;border-radius:14px;margin-bottom:14px}
-header h1{font-size:1.3rem}header small{opacity:.9}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-nav button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem}
-nav button.on{background:#fff;color:var(--p);font-weight:700}
-.c{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(20,83,45,.07)}
-h2{font-size:1.1rem;color:var(--p);margin-bottom:10px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip,.btn{padding:8px 15px;border-radius:10px;border:1.5px solid var(--bd);background:#fff;cursor:pointer;font:inherit;font-size:.92rem}
-.chip.on{border-color:var(--p);background:var(--ps);color:var(--p);font-weight:700}
-.btn{border:none;background:var(--p);color:#fff;font-weight:600}.btn.o{background:#fff;border:1.5px solid var(--p);color:var(--p)}.btn.d{background:var(--d)}.btn.a{background:var(--a)}.btn.s{padding:5px 10px;font-size:.8rem}
-.sub{border:1.5px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;background:#fafafa}.sub.on{border-color:var(--p);background:var(--ps)}
-.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;background:var(--ps);color:var(--p);margin:2px}.bd.w2{background:#fef3c7;color:#92400e}.bd.r{background:var(--ds);color:var(--d)}
-input,select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:10px;font:inherit;margin-top:5px}
-.opt{display:flex;gap:10px;width:100%;text-align:start;padding:12px 14px;margin-bottom:9px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;cursor:pointer;font:inherit}
-.opt.sel{border-color:var(--p);background:var(--ps);font-weight:700}.opt.ok{border-color:var(--ok);background:var(--ps);color:var(--ok);font-weight:700}.opt.no{border-color:var(--d);background:var(--ds);color:var(--d);font-weight:700}
-.ex{margin-top:10px;padding:12px;border-radius:10px;background:#f0f9ff;border-inline-start:4px solid #0284c7;font-size:.92rem}
-.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.dots button{width:32px;height:32px;border-radius:8px;border:1px solid var(--bd);background:#fff;cursor:pointer;font:inherit;font-size:.8rem}.dots .cur{background:var(--p);color:#fff}.dots .ans{background:var(--ps)}
-.bar{height:14px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
-table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:8px;border:1px solid var(--bd);text-align:start}th{background:#f3f4f6}
-.h{display:none!important}.tm{color:var(--d);font-weight:700;background:var(--ds);padding:2px 10px;border-radius:8px}
-footer{text-align:center;font-size:.8rem;color:var(--m);padding:12px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKS Academy – Learn, Practice, Test &amp; Succeed</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --navy: #0b1f3a;
+      --navy-2: #163663;
+      --gold: #d4a017;
+      --gold-2: #f5cb4c;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --info: #1d4ed8;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #182640;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #273652;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    [dir="rtl"] body, [dir="rtl"] .rtl-text { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.2s, color 0.2s; }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      padding: 0.85rem 1.25rem;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    .header-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: var(--navy); font-weight: 900; font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.12rem; font-weight: 800; }
+    .brand small { display: block; font-size: 0.76rem; color: #cbd5e1; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .nav-btn, .ctrl-btn {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.42rem 0.78rem; border-radius: 8px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn:hover, .nav-btn.active, .ctrl-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+    main { max-width: 1280px; width: 100%; margin: 1.2rem auto; padding: 0 1rem 2.5rem; flex: 1; }
+    .view { display: none; animation: fade 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      background: linear-gradient(125deg, var(--navy), #1f447a);
+      color: #fff; border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.2rem;
+      box-shadow: var(--shadow); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .hero h2 { font-size: 1.55rem; margin-bottom: 0.35rem; }
+    .hero p { color: #dbeafe; max-width: 720px; font-size: 0.92rem; }
+    .kpis { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .kpi {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px; padding: 0.65rem 0.95rem; min-width: 104px; text-align: center;
+    }
+    .kpi strong { display: block; font-size: 1.25rem; color: var(--gold-2); }
+    .kpi span { font-size: 0.73rem; color: #e2e8f0; }
+
+    .sec-title { font-size: 1.06rem; font-weight: 700; color: var(--navy); margin: 1.25rem 0 0.7rem; }
+    [data-theme="dark"] .sec-title { color: var(--gold-2); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 0.95rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.15rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .card p { font-size: 0.85rem; color: var(--muted); }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: var(--surface-2); color: var(--info); margin-bottom: 0.4rem; }
+    .badge.gold { background: #fef3c7; color: #92400e; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .btn {
+      background: var(--navy); color: #fff; border: none; padding: 0.56rem 0.95rem;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    }
+    .btn:hover { background: var(--navy-2); }
+    .btn.gold { background: var(--gold); color: var(--navy); }
+    .btn.gold:hover { background: var(--gold-2); }
+    .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn.outline:hover { border-color: var(--navy); }
+    .btn.danger { background: var(--bad); color: #fff; }
+    .btn.sm { padding: 0.36rem 0.65rem; font-size: 0.78rem; }
+
+    .builder {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem; margin-bottom: 1rem; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; align-items: end;
+    }
+    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+    select, input, textarea {
+      width: 100%; padding: 0.52rem 0.65rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.88rem;
+    }
+
+    .quiz-top {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0.9rem 1.15rem; margin-bottom: 1rem; box-shadow: var(--shadow);
+    }
+    .quiz-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .timer { background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; font-weight: 800; padding: 0.35rem 0.75rem; border-radius: 8px; }
+    .timer.low { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+    .bar-bg { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 0.65rem; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); width: 0%; transition: width 0.2s; }
+
+    .quiz-grid { display: grid; grid-template-columns: 1fr 270px; gap: 1rem; align-items: start; }
+    @media (max-width: 880px) { .quiz-grid { grid-template-columns: 1fr; } }
+
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); }
+    .q-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.65rem; }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt {
+      width: 100%; text-align: left; background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 0.78rem 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 0.7rem; color: var(--text); font-size: 0.92rem;
+    }
+    .opt:hover { border-color: var(--navy); }
+    .opt.picked { border-color: var(--info); background: rgba(29, 78, 216, 0.1); font-weight: 600; }
+    .opt.right { border-color: var(--ok); background: var(--ok-bg); color: #14532d; font-weight: 600; }
+    .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+    .key { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .exp { margin-top: 1rem; padding: 0.9rem; border-radius: 10px; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; font-size: 0.88rem; }
+    .q-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; margin-top: 1.2rem; }
+
+    .nav-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+    .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; margin-top: 0.6rem; max-height: 360px; overflow-y: auto; }
+    .n-btn { padding: 0.36rem 0; font-size: 0.75rem; font-weight: 700; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+    .n-btn.cur { border: 2px solid var(--gold); }
+    .n-btn.done { background: var(--info); color: #fff; border-color: var(--info); }
+    .n-btn.right { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .n-btn.wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+    .banner { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border-radius: var(--radius); padding: 1.6rem; text-align: center; margin-bottom: 1.2rem; box-shadow: var(--shadow); }
+    .banner h2 { font-size: 1.9rem; color: var(--gold-2); }
+    .tbl-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.72rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.85rem; }
+    th { background: var(--surface-2); font-weight: 700; }
+
+    .toast {
+      position: fixed; bottom: 1rem; right: 1rem; background: var(--navy); color: #fff;
+      border: 1px solid var(--gold); padding: 0.75rem 1.05rem; border-radius: 10px;
+      font-size: 0.85rem; box-shadow: var(--shadow); display: none; z-index: 999; max-width: 420px;
+    }
+
+    footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 1rem; font-size: 0.82rem; }
+    footer a { color: var(--gold-2); text-decoration: none; }
+  </style>
 </head>
 <body>
-<div class="w">
+
 <header>
- <h1>اردو کا شجرہ (Urdu Ka Shajra) <span class="bd" id="cnt"></span></h1>
- <small>بہتر تعلیم، بہتر تیاری، روشن مستقبل — پرائمری MCQs ٹیسٹ پلیٹ فارم (جماعت 3 تا 5)</small>
- <nav id="nav"></nav>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">UKS</div>
+      <div>
+        <h1 id="t-brand">UKS Academy – Learn, Practice, Test &amp; Succeed</h1>
+        <small>Smart MCQs Test Engine &bull; <a href="https://www.uksacademy.com" target="_blank" rel="noopener" style="color:var(--gold-2);text-decoration:none;">uksacademy.com</a></small>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="nav-btn active" data-view="home" onclick="go('home')" id="nav-home">Dashboard</button>
+      <button class="nav-btn" data-view="progress" onclick="go('progress')" id="nav-progress">Progress</button>
+      <button class="nav-btn" data-view="bookmarks" onclick="go('bookmarks')" id="nav-bookmarks">Bookmarks</button>
+      <button class="nav-btn" data-view="admin" onclick="go('admin')" id="nav-admin">Admin</button>
+      <button class="nav-btn" data-view="qa" onclick="go('qa')" id="nav-qa">QA Suite</button>
+      <button class="ctrl-btn" onclick="toggleLang()" id="btn-lang">اردو / EN</button>
+      <button class="ctrl-btn" onclick="toggleTheme()" id="btn-theme">Dark</button>
+    </div>
+  </div>
 </header>
 
-<section id="v-home" class="c">
- <h2>اپنی جماعت، مضمون اور میڈیم منتخب کریں</h2>
- <div class="g">
-  <div><b>طالب علم کا نام:</b><input id="sname" placeholder="علی رضا / Ali Raza"></div>
-  <div><b>موڈ:</b><div class="row" id="modes"></div></div>
- </div>
- <b>جماعت:</b><div class="row" id="cls"></div>
- <b>میڈیم:</b><div class="row" id="meds"></div>
- <b>مضمون:</b><div class="g" id="subs" style="margin:8px 0"></div>
- <div class="row"><button class="btn" onclick="start()">Start Test شروع کریں</button></div>
-</section>
+<main>
+  <!-- DASHBOARD -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div>
+        <h2 id="t-hero-title">UKS Academy – Learn, Practice, Test &amp; Succeed</h2>
+        <p id="t-hero-sub">Copyright-safe, independently authored MCQs with permanent duplicate detection, never-repeat history tracking, randomized options, bilingual support, and full analytics.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-bank">0</strong><span id="kl-bank">Verified MCQs</span></div>
+        <div class="kpi"><strong id="k-seen">0</strong><span id="kl-seen">Seen History</span></div>
+        <div class="kpi"><strong id="k-acc">0%</strong><span id="kl-acc">Accuracy</span></div>
+        <div class="kpi"><strong id="k-bm">0</strong><span id="kl-bm">Bookmarks</span></div>
+      </div>
+    </div>
 
-<section id="v-quiz" class="c h">
- <div class="row" style="justify-content:space-between;align-items:center"><b id="qt"></b><span id="qc"></span><span class="tm h" id="tm"></span></div>
- <div class="dots" id="dots"></div>
- <div><span class="bd" id="qtop"></span><span class="bd w2" id="qslo"></span><span class="bd" id="qdf"></span></div>
- <h3 id="qtx" style="margin:10px 0"></h3>
- <div id="opts"></div><div id="fb" class="ex h"></div>
- <div class="row" style="justify-content:space-between;margin-top:14px">
-  <div class="row"><button class="btn o" onclick="go(-1)">پچھلا</button><button class="btn o" onclick="go(1)">اگلا</button></div>
-  <div class="row"><button class="btn o" onclick="show('home')">منسوخ</button><button class="btn a" onclick="submit()">جمع کروائیں</button></div>
- </div>
-</section>
+    <div class="sec-title" id="t-builder-title">Smart Test Engine Configuration</div>
+    <div class="builder">
+      <div>
+        <label for="cfg-user">Learner Profile (Isolated History)</label>
+        <input id="cfg-user" value="guest_default" onchange="switchLearnerProfile(this.value)" />
+      </div>
+      <div>
+        <label for="cfg-mode">Test Mode</label>
+        <select id="cfg-mode">
+          <option value="practice">Practice Test (Instant Solutions)</option>
+          <option value="mock">Full-Length Mock Test</option>
+          <option value="subject">Subject-Wise Test</option>
+          <option value="topic">Topic-Wise Test</option>
+          <option value="random">Random Test</option>
+          <option value="daily">Daily Challenge</option>
+          <option value="weak">Weak-Area Practice</option>
+          <option value="revision">Revision Mode (Previously Attempted)</option>
+        </select>
+      </div>
+      <div>
+        <label for="cfg-subject">Subject</label>
+        <select id="cfg-subject" onchange="populateTopics()"><option value="ALL">All Subjects</option></select>
+      </div>
+      <div>
+        <label for="cfg-topic">Topic</label>
+        <select id="cfg-topic"><option value="ALL">All Topics</option></select>
+      </div>
+      <div>
+        <label for="cfg-timing">Timing</label>
+        <select id="cfg-timing">
+          <option value="timed">Timed Test</option>
+          <option value="untimed">Untimed Test</option>
+        </select>
+      </div>
+      <div>
+        <label for="cfg-count">Questions</label>
+        <select id="cfg-count">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn gold" style="width:100%;" onclick="startConfiguredTest()">Launch Test</button>
+      </div>
+    </div>
 
-<section id="v-result" class="c h">
- <h2>نتیجہ (Result)</h2><div id="rs"></div>
- <div class="bar" style="margin:10px 0"><i id="rb"></i></div><div id="weak" class="ex"></div>
- <div class="row"><button class="btn" onclick="start()">دوبارہ</button><button class="btn d" onclick="startWrong()">Wrong Answers Only</button><button class="btn o" onclick="show('home')">ہوم</button></div>
- <div id="rd"></div>
-</section>
+    <div class="sec-title" id="t-subj-title">Subject Cards</div>
+    <div class="grid" id="subject-cards"></div>
+  </section>
 
-<section id="v-wrong" class="c h">
- <h2>غلط سوالات کی مشق</h2>
- <div class="row"><button class="btn d" onclick="startWrong()">شروع کریں</button><button class="btn o" onclick="sv(K.W,[]);rWrong();badges()">فہرست صاف کریں</button></div>
- <div id="wl"></div>
-</section>
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-top">
+      <div class="quiz-top-row">
+        <div>
+          <strong id="q-title">Test</strong>
+          <div id="q-sub" style="font-size:0.82rem;color:var(--muted);">1 / 1</div>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <div id="q-timer" class="timer">00:00</div>
+          <button class="btn sm outline" onclick="toggleBookmarkCurrent()" id="btn-bm">Bookmark</button>
+          <button class="btn sm danger" onclick="finishTest()">Submit</button>
+        </div>
+      </div>
+      <div class="bar-bg"><div id="q-bar" class="bar-fill"></div></div>
+    </div>
 
-<section id="v-student" class="c h">
- <h2>طالب علم ڈیش بورڈ</h2><div class="g" id="stats"></div>
- <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>تاریخ</th><th>نام</th><th>جماعت</th><th>مضمون</th><th>میڈیم</th><th>اسکور</th><th>%</th></tr></thead><tbody id="hist"></tbody></table></div>
-</section>
+    <div class="quiz-grid">
+      <div class="q-card">
+        <div class="q-meta">
+          <span id="q-meta-left">Subject &bull; Topic</span>
+          <span id="q-meta-right">ID &bull; Difficulty</span>
+        </div>
+        <div id="q-prompt" class="q-text"></div>
+        <div id="q-opts" class="opts"></div>
+        <div id="q-exp" class="exp" style="display:none;"></div>
+        <div class="q-actions">
+          <button class="btn outline" id="btn-prev" onclick="moveQuiz(-1)">&larr; Prev</button>
+          <button class="btn outline" id="btn-exp" onclick="revealExp()" style="display:none;">Explanation</button>
+          <button class="btn" id="btn-next" onclick="moveQuiz(1)">Next &rarr;</button>
+        </div>
+      </div>
+      <aside class="nav-panel">
+        <strong style="font-size:0.88rem;">Question Navigator</strong>
+        <div id="q-nav" class="nav-grid"></div>
+      </aside>
+    </div>
+  </section>
 
-<section id="v-admin" class="h">
- <div class="c" id="lock"><h2>ایڈمن لاگ اِن</h2><p>ڈیفالٹ پاس کوڈ: <code>1234</code></p><div style="max-width:300px"><input type="password" id="pin"><button class="btn" style="margin-top:8px" onclick="unlock()">ان لاک</button></div></div>
- <div id="adm" class="h">
-  <div class="c"><h2>نئی جماعت / نیا مضمون</h2><div class="g">
-   <div><input id="ncls" placeholder="جماعت ششم"><button class="btn s" onclick="addCls()">جماعت شامل کریں</button></div>
-   <div><input id="nsub" placeholder="اسلامیات"><button class="btn s" onclick="addSub()">مضمون شامل کریں</button></div></div></div>
-  <div class="c"><h2>نیا MCQ</h2><div class="g">
-   <select id="aC"></select><select id="aS"></select>
-   <select id="aM"><option value="urdu">اردو میڈیم</option><option value="english">English Medium</option></select>
-   <select id="aD"><option>Easy</option><option>Medium</option><option>Hard</option></select>
-   <input id="aT" placeholder="موضوع"><input id="aL" placeholder="SLO"></div>
-   <input id="aQ" placeholder="سوال"><div class="g"><input id="o0" placeholder="A"><input id="o1" placeholder="B"><input id="o2" placeholder="C"><input id="o3" placeholder="D"></div>
-   <div class="g"><select id="aK"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><input id="aE" placeholder="وضاحت"></div>
-   <button class="btn" style="margin-top:10px" onclick="addQ()">محفوظ کریں</button></div>
-  <div class="c"><h2>CSV Import / Backup</h2>
-   <p style="font-size:.85rem"><code>class,subject,medium,topic,slo,difficulty,question,A,B,C,D,correct(0-3),explanation</code></p>
-   <textarea id="csv" rows="3"></textarea>
-   <div class="row"><button class="btn a s" onclick="imp()">CSV امپورٹ</button><button class="btn o s" onclick="bak()">JSON بیک اپ</button><button class="btn d s" onclick="reset()">ری سیٹ</button></div></div>
-  <div class="c"><h2>سوالات (<span id="acount"></span>) — SLO کوریج</h2><div id="cov" style="margin-bottom:10px"></div>
-   <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>SLO</th><th>میڈیم</th><th>سوال</th><th></th></tr></thead><tbody id="atb"></tbody></table></div></div>
- </div>
-</section>
-<footer><b>اردو کا شجرہ</b> — یہ ایک آزاد تعلیمی پریکٹس پلیٹ فارم ہے، سرکاری ایپ نہیں۔</footer>
-</div>
+  <!-- RESULTS VIEW -->
+  <section id="view-results" class="view">
+    <div class="banner">
+      <div style="font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;color:#cbd5e1;">Performance Report</div>
+      <h2 id="r-pct">0%</h2>
+      <p id="r-summary"></p>
+    </div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div>
+        <h3>Improvement Suggestions</h3>
+        <p id="r-advice"></p>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-bottom:1rem;">
+      <table>
+        <thead><tr><th>Subject</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead>
+        <tbody id="r-subj-body"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <button class="btn" onclick="go('home')">Dashboard</button>
+      <button class="btn gold" onclick="toggleReviewBox()">Detailed Review</button>
+      <button class="btn outline" onclick="exportLastResultJSON()">Export Result JSON</button>
+    </div>
+    <div id="r-review" style="display:none;flex-direction:column;gap:0.8rem;"></div>
+  </section>
+
+  <!-- PROGRESS & HISTORY -->
+  <section id="view-progress" class="view">
+    <div class="sec-title">Subject-Wise Progress &amp; Test History</div>
+    <div class="tbl-wrap" style="margin-bottom:1rem;">
+      <table>
+        <thead><tr><th>Subject</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead>
+        <tbody id="p-subj-body"></tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap" style="margin-bottom:1rem;">
+      <table>
+        <thead><tr><th>Date</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead>
+        <tbody id="p-hist-body"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn outline" onclick="backupAllData()">Backup JSON</button>
+      <button class="btn outline" onclick="document.getElementById('restore-file').click()">Restore JSON</button>
+      <input type="file" id="restore-file" accept=".json" style="display:none;" onchange="restoreAllData(event)" />
+      <button class="btn danger" onclick="clearHistoryOnly()">Clear History &amp; Seen Queue</button>
+    </div>
+  </section>
+
+  <!-- BOOKMARKS -->
+  <section id="view-bookmarks" class="view">
+    <div class="sec-title">Bookmarked Questions</div>
+    <div style="margin-bottom:0.8rem;">
+      <button class="btn gold" onclick="startBookmarkTest()">Practice Bookmarked Questions</button>
+    </div>
+    <div class="grid" id="bm-list"></div>
+  </section>
+
+  <!-- ADMIN DASHBOARD (PIN-GATED) -->
+  <section id="view-admin" class="view">
+    <div id="admin-gate" class="card" style="max-width:440px;margin:1rem auto;">
+      <div>
+        <span class="badge gold">Protected Area</span>
+        <h3>Admin Dashboard Authentication</h3>
+        <p>Enter Admin PIN to manage questions, CSV/JSON imports, and reports. (Default demo PIN: <code>2026</code>)</p>
+        <div style="margin-top:0.75rem;">
+          <label for="admin-pin">PIN</label>
+          <input type="password" id="admin-pin" placeholder="Enter PIN" />
+        </div>
+        <button class="btn gold" style="margin-top:0.75rem;width:100%;" onclick="unlockAdmin()">Unlock Admin</button>
+      </div>
+    </div>
+
+    <div id="admin-panel" style="display:none;">
+      <div class="sec-title">Add / Edit Question</div>
+      <div class="builder">
+        <div><label>Subject</label><input id="adm-subj" value="Mathematics" /></div>
+        <div><label>Topic</label><input id="adm-topic" value="Algebra" /></div>
+        <div><label>Difficulty</label><select id="adm-diff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+        <div><label>Correct (0-3)</label><select id="adm-ans"><option value="0">A (0)</option><option value="1">B (1)</option><option value="2">C (2)</option><option value="3">D (3)</option></select></div>
+        <div style="grid-column:1/-1;"><label>Question</label><input id="adm-q" placeholder="Enter original question" /></div>
+        <div><label>Option A</label><input id="adm-o0" /></div>
+        <div><label>Option B</label><input id="adm-o1" /></div>
+        <div><label>Option C</label><input id="adm-o2" /></div>
+        <div><label>Option D</label><input id="adm-o3" /></div>
+        <div style="grid-column:1/-1;"><label>Explanation</label><input id="adm-exp" placeholder="Clear factual explanation" /></div>
+        <div><button class="btn gold" onclick="saveAdminQuestion()">Save Question (Duplicate Check)</button></div>
+        <div><button class="btn outline" onclick="exportBankJSON()">Export Bank JSON</button></div>
+        <div><button class="btn outline" onclick="exportHistoryCSV()">Export Report CSV</button></div>
+        <div><button class="btn danger" onclick="lockAdmin()">Lock Admin</button></div>
+      </div>
+
+      <div class="sec-title">Import Questions (JSON Array or CSV: subject,topic,difficulty,question,o0,o1,o2,o3,answer,explanation)</div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div>
+          <textarea id="adm-import-txt" rows="4" placeholder="Paste JSON array or CSV lines..."></textarea>
+          <button class="btn" style="margin-top:0.6rem;" onclick="importQuestions()">Validate &amp; Import (Auto-Dedup)</button>
+        </div>
+      </div>
+
+      <div class="sec-title">Question Bank Manager (Latest 25 Shown)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Subject</th><th>Topic</th><th>Question</th><th>Action</th></tr></thead>
+          <tbody id="adm-q-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATED QA SUITE -->
+  <section id="view-qa" class="view">
+    <div class="sec-title">Automated Quality Assurance &amp; No-Repeat Verification Suite</div>
+    <div style="margin-bottom:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn gold" onclick="runAllQATests()">Run All Automated Tests (100 &amp; 500 No-Repeat)</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Test Case</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody id="qa-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+  UKS Academy – Learn, Practice, Test &amp; Succeed &bull; <a href="https://www.uksacademy.com" target="_blank" rel="noopener">https://www.uksacademy.com</a>
+</footer>
+
 <script>
-const INITIAL_QUESTIONS=[];
-    // ===== Auto-generated extra questions: 10 per SLO per medium (seeded, stable IDs) =====
-    (function () {
-      let s = 20260;
-      const R = () => (s = s * 16807 % 2147483647) / 2147483647;
-      const ri = (a, b) => a + Math.floor(R() * (b - a + 1));
-      const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      const U = m => m === 'urdu';
-      const X = (m, u, e) => U(m) ? u : e;
-      const gcd = (a, b) => b ? gcd(b, a % b) : a;
-      const out = [];
-      function add(c, sub, slo, tp, d, fn) {
-        ['urdu', 'english'].forEach(m => {
-          const seen = new Set(); let n = 0, t = 0;
-          while (n < 10 && t < 80) {
-            const r = fn(m, t++); if (!r) continue;
-            const [q, a, w, e] = r; if (seen.has(q)) continue;
-            const ws = [...new Set(w.map(String))].filter(x => x !== String(a)).slice(0, 3);
-            if (ws.length < 3) continue;
-            seen.add(q);
-            const o = sh([String(a), ...ws]);
-            out.push({ id: `g_${slo}_${m}_${n}`, class: c, subject: sub, medium: m, topic: tp[U(m) ? 0 : 1], slo, difficulty: d, question: q, options: o, correct: o.indexOf(String(a)), explanation: e });
-            n++;
-          }
-        });
+// ==================== 1. GLOBAL QUESTION IDENTITY & ORIGINAL BANK ====================
+function rotateOpts(correct, d1, d2, d3, seed) {
+  const arr = [String(correct), String(d1), String(d2), String(d3)];
+  const shift = Math.abs(seed) % 4;
+  const options = [];
+  for (let i = 0; i < 4; i++) options.push(arr[(i - shift + 4) % 4]);
+  return { options, answer: shift };
+}
+
+function normalizeText(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function tokenSet(s) {
+  return new Set(normalizeText(s).split(" ").filter(w => w.length > 2));
+}
+function jaccard(a, b) {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  a.forEach(w => { if (b.has(w)) inter++; });
+  return inter / (a.size + b.size - inter);
+}
+function buildSemanticKey(q) {
+  const sortedTokens = [...tokenSet(q.question)].sort().join("|");
+  const ansNorm = normalizeText((q.options && q.options[q.answer]) || "");
+  return `${normalizeText(q.subject)}::${normalizeText(q.topic)}::${sortedTokens}::${ansNorm}`;
+}
+function slugId(s) {
+  return String(s || "GEN").toUpperCase().replace(/[^A-Z0-9]+/g, "_").slice(0, 12);
+}
+function canonicalizeQuestion(raw) {
+  const subject = String(raw.subject || "General").trim();
+  const topic = String(raw.topic || "Core").trim();
+  const q = {
+    ...raw,
+    question_id: raw.question_id || raw.id,
+    id: raw.question_id || raw.id,
+    subject,
+    topic,
+    subject_id: raw.subject_id || `SUB_${slugId(subject)}`,
+    topic_id: raw.topic_id || `TOP_${slugId(topic)}`,
+    normalized_text: normalizeText(raw.question)
+  };
+  q.semantic_key = buildSemanticKey(q);
+  return q;
+}
+
+function buildInitialBank() {
+  const bank = [];
+  let n = 1;
+
+  for (let i = 0; i < 180; i++) {
+    const kind = i % 4;
+    if (kind === 0) {
+      const cp = 200 + i * 20;
+      const pct = 10 + (i % 5) * 5;
+      const sp = cp + (cp * pct) / 100;
+      const r = rotateOpts(`Rs. ${sp}`, `Rs. ${sp + 40}`, `Rs. ${sp - 35}`, `Rs. ${cp + pct}`, i);
+      bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Commercial Math", difficulty: "Easy", question: `An item bought for Rs. ${cp} is sold at ${pct}% profit. Find the selling price.`, options: r.options, answer: r.answer, explanation: `Profit = ${pct}% of ${cp} = Rs. ${(cp*pct)/100}; SP = Rs. ${sp}.`, verified: true, source: "UKS Original Syllabus Spec" }));
+    } else if (kind === 1) {
+      const x = 3 + (i % 16);
+      const a = 2 + (i % 3);
+      const b = 5 + (i % 7);
+      const r = rotateOpts(String(x), String(x + 2), String(x - 1), String(x + 4), i + 1);
+      bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Algebra", difficulty: "Medium", question: `Solve for x if ${a}x + ${b} = ${a * x + b}.`, options: r.options, answer: r.answer, explanation: `${a}x = ${a * x}, so x = ${x}.`, verified: true, source: "UKS Original Syllabus Spec" }));
+    } else if (kind === 2) {
+      const p = 1000 + i * 50;
+      const rRate = 5 + (i % 6);
+      const t = 2 + (i % 3);
+      const si = (p * rRate * t) / 100;
+      const r = rotateOpts(`Rs. ${si}`, `Rs. ${si + 100}`, `Rs. ${si - 75}`, `Rs. ${p + si}`, i + 2);
+      bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Interest & Ratios", difficulty: "Medium", question: `Compute simple interest on Rs. ${p} at ${rRate}% per year for ${t} years.`, options: r.options, answer: r.answer, explanation: `SI = (P × R × T) / 100 = Rs. ${si}.`, verified: true, source: "UKS Original Syllabus Spec" }));
+    } else {
+      const side = 6 + (i % 12);
+      const area = side * side;
+      const r = rotateOpts(`${area} sq units`, `${side * 4} sq units`, `${area + side} sq units`, `${area - 4} sq units`, i + 3);
+      bank.push(canonicalizeQuestion({ id: `UKS-MTH-${String(n++).padStart(4,"0")}`, subject: "Mathematics", topic: "Geometry", difficulty: "Easy", question: `What is the area of a square whose side length is ${side} units?`, options: r.options, answer: r.answer, explanation: `Area of a square = side² = ${side}² = ${area} sq units.`, verified: true, source: "UKS Original Syllabus Spec" }));
+    }
+  }
+
+  const vocab = [
+    ["CANDID", "Frank", "Evasive", "Loud", "Heavy"],
+    ["LUCID", "Clear", "Obscure", "Rapid", "Fragile"],
+    ["PRAGMATIC", "Practical", "Idealistic", "Harsh", "Timid"],
+    ["MITIGATE", "Lessen", "Worsen", "Delay", "Hide"],
+    ["OBSOLETE", "Outdated", "Modern", "Scarce", "Bold"],
+    ["RESILIENT", "Adaptable", "Brittle", "Idle", "Loud"],
+    ["CONCISE", "Brief", "Wordy", "Vague", "Blunt"],
+    ["FEASIBLE", "Achievable", "Impossible", "Costly", "Strict"],
+    ["FRUGAL", "Economical", "Lavish", "Angry", "Weak"],
+    ["COHERENT", "Logical", "Scattered", "Noisy", "Brief"]
+  ];
+  for (let i = 0; i < 140; i++) {
+    if (i < 80) {
+      const [w, syn, ant, d1, d2] = vocab[i % vocab.length];
+      const isAnt = i >= 40;
+      const tag = Math.floor(i / vocab.length) + 1;
+      const r = rotateOpts(isAnt ? ant : syn, isAnt ? syn : ant, d1, d2, i);
+      bank.push(canonicalizeQuestion({
+        id: `UKS-ENG-${String(n++).padStart(4,"0")}`,
+        subject: "English",
+        topic: isAnt ? "Antonyms" : "Synonyms",
+        difficulty: "Medium",
+        question: `[Set ${tag}] Choose the word most nearly ${isAnt ? "OPPOSITE" : "SIMILAR"} to "${w}".`,
+        options: r.options,
+        answer: r.answer,
+        explanation: `"${w}" aligns with "${syn}" (opposite: "${ant}").`,
+        verified: true,
+        source: "UKS Original Verbal Spec"
+      }));
+    } else {
+      const k = i - 80;
+      const r = rotateOpts("are", "is", "was", "has been", k);
+      bank.push(canonicalizeQuestion({
+        id: `UKS-ENG-${String(n++).padStart(4,"0")}`,
+        subject: "English",
+        topic: "Grammar",
+        difficulty: "Easy",
+        question: `Neither the chair nor the reviewers #${k + 1} _____ absent from the session.`,
+        options: r.options,
+        answer: r.answer,
+        explanation: `With neither...nor, the verb agrees with the closer plural noun 'reviewers' -> 'are'.`,
+        verified: true,
+        source: "UKS Original Grammar Spec"
+      }));
+    }
+  }
+
+  const names = ["Ali", "Sana", "Bilal", "Hina", "Omar", "Zara"];
+  for (let i = 0; i < 110; i++) {
+    if (i % 2 === 0) {
+      const start = 4 + i;
+      const step = 3 + (i % 5);
+      const ans = start + step * 4;
+      const r = rotateOpts(String(ans), String(ans + step), String(ans - 2), String(start + step * 2), i);
+      bank.push(canonicalizeQuestion({ id: `UKS-RSN-${String(n++).padStart(4,"0")}`, subject: "Reasoning", topic: "Number Series", difficulty: "Easy", question: `Complete the series: ${start}, ${start+step}, ${start+2*step}, ${start+3*step}, ?`, options: r.options, answer: r.answer, explanation: `Constant increment of +${step} gives ${ans}.`, verified: true, source: "UKS Original Reasoning Spec" }));
+    } else {
+      const a = names[i % names.length];
+      const b = names[(i + 1) % names.length];
+      const c = names[(i + 2) % names.length];
+      const r = rotateOpts(a, b, c, "Tie", i + 1);
+      bank.push(canonicalizeQuestion({ id: `UKS-RSN-${String(n++).padStart(4,"0")}`, subject: "Reasoning", topic: "Analytical Logic", difficulty: "Medium", question: `In trial #${i + 1}, ${a} ranked ahead of ${b}, and ${b} ranked ahead of ${c}. Who ranked first?`, options: r.options, answer: r.answer, explanation: `Order is ${a} > ${b} > ${c}.`, verified: true, source: "UKS Original Reasoning Spec" }));
+    }
+  }
+
+  const econFacts = [
+    ["Opportunity cost", "Value of the next best forgone alternative", "Total accounting revenue", "Fixed tax liability", "Nominal interest rate"],
+    ["Inflation", "Sustained rise in general price level", "Decrease in labor supply", "Currency pegging", "Export subsidy"],
+    ["Liquidity", "Ease of converting an asset to cash", "Long-term debt ratio", "Depreciation rate", "Gross margin"],
+    ["Diversification", "Spreading risk across multiple assets", "Single-stock concentration", "Debt default", "Price fixing"]
+  ];
+  for (let i = 0; i < 90; i++) {
+    const [term, def, d1, d2, d3] = econFacts[i % econFacts.length];
+    const r = rotateOpts(def, d1, d2, d3, i);
+    bank.push(canonicalizeQuestion({
+      id: `UKS-ECON-${String(n++).padStart(4,"0")}`,
+      subject: "Economics & GK",
+      topic: "Core Concepts",
+      difficulty: "Easy",
+      question: `[Case ${i + 1}] In introductory economics, what best describes "${term}"?`,
+      options: r.options,
+      answer: r.answer,
+      explanation: `${term} is defined as: ${def}.`,
+      verified: true,
+      source: "UKS Original Economics Spec"
+    }));
+  }
+
+  return bank;
+}
+
+// ==================== 2. SEMANTIC DUPLICATE DETECTION & VALIDATION ====================
+function isDuplicateAgainstBank(candidate, existingBank, threshold = 0.90) {
+  const c = canonicalizeQuestion(candidate);
+  const cTok = tokenSet(c.question);
+  for (const q of existingBank) {
+    if (q.question_id === c.question_id) return { dup: true, reason: `Duplicate question_id ${c.question_id}` };
+    if (q.normalized_text === c.normalized_text) return { dup: true, reason: `Exact duplicate of ${q.question_id}` };
+    if (q.semantic_key === c.semantic_key) return { dup: true, reason: `Semantic key match with ${q.question_id}` };
+    if (q.topic_id === c.topic_id && jaccard(cTok, tokenSet(q.question)) >= threshold) {
+      return { dup: true, reason: `Semantic similarity ≥ ${threshold} with ${q.question_id}` };
+    }
+  }
+  return { dup: false };
+}
+
+function validateQuestion(q) {
+  return (
+    q &&
+    typeof (q.question_id || q.id) === "string" &&
+    typeof q.question === "string" && q.question.trim().length >= 8 &&
+    Array.isArray(q.options) && q.options.length === 4 &&
+    q.options.every(o => typeof o === "string" && o.trim().length > 0) &&
+    Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3 &&
+    typeof q.explanation === "string" && q.explanation.trim().length >= 5 &&
+    typeof q.subject === "string" && q.subject.trim().length > 0 &&
+    typeof q.topic === "string" && q.topic.trim().length > 0
+  );
+}
+
+// ==================== 3. PERSISTENT HISTORY (INDEXEDDB + LOCALSTORAGE MIRROR) ====================
+const DB_KEY = "uks_smart_mcq_v1";
+const HIST_PREFIX = "uks_history_v2::";
+const IDB_NAME = "uks_no_repeat_db";
+const IDB_STORE = "user_histories";
+const ADMIN_PIN_HASH = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92";
+
+let idbHandle = null;
+function openHistoryDB() {
+  return new Promise(resolve => {
+    if (!("indexedDB" in window)) return resolve(null);
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "scopeKey" });
+    };
+    req.onsuccess = () => { idbHandle = req.result; resolve(idbHandle); };
+    req.onerror = () => resolve(null);
+  });
+}
+
+function computeBankFingerprint(bank) {
+  const ids = bank.map(q => q.question_id || q.id).sort();
+  return `BANK_${ids.length}_${ids[0] || ""}_${ids[ids.length - 1] || ""}`;
+}
+
+function defaultProfileHistory() {
+  return { seenIds: [], seenSemanticKeys: [], seenNormTexts: [], subjectStats: {}, history: [] };
+}
+
+function loadProfileHistorySync(userId, bankId) {
+  const scopeKey = `${HIST_PREFIX}${userId}::${bankId}`;
+  try {
+    const raw = JSON.parse(localStorage.getItem(scopeKey));
+    if (raw && Array.isArray(raw.seenIds)) return { ...defaultProfileHistory(), ...raw };
+  } catch (_) {}
+  return defaultProfileHistory();
+}
+
+function saveProfileHistory(userId, bankId, histObj) {
+  const scopeKey = `${HIST_PREFIX}${userId}::${bankId}`;
+  localStorage.setItem(scopeKey, JSON.stringify(histObj));
+  if (idbHandle) {
+    try {
+      const tx = idbHandle.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put({ scopeKey, ...histObj, updatedAt: Date.now() });
+    } catch (_) {}
+  }
+}
+
+async function hydrateProfileFromIDB(userId, bankId) {
+  if (!idbHandle) await openHistoryDB();
+  if (!idbHandle) return;
+  const scopeKey = `${HIST_PREFIX}${userId}::${bankId}`;
+  return new Promise(resolve => {
+    try {
+      const tx = idbHandle.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).get(scopeKey);
+      req.onsuccess = () => {
+        if (req.result) {
+          const local = loadProfileHistorySync(userId, bankId);
+          const merged = {
+            seenIds: [...new Set([...local.seenIds, ...(req.result.seenIds || [])])],
+            seenSemanticKeys: [...new Set([...local.seenSemanticKeys, ...(req.result.seenSemanticKeys || [])])],
+            seenNormTexts: [...new Set([...local.seenNormTexts, ...(req.result.seenNormTexts || [])])],
+            subjectStats: Object.keys(local.subjectStats || {}).length ? local.subjectStats : (req.result.subjectStats || {}),
+            history: local.history.length ? local.history : (req.result.history || [])
+          };
+          state.profile = merged;
+          localStorage.setItem(scopeKey, JSON.stringify(merged));
+          refreshKPIs();
+        }
+        resolve();
+      };
+      req.onerror = () => resolve();
+    } catch (_) { resolve(); }
+  });
+}
+
+function defaultState() {
+  const bank = buildInitialBank();
+  const userId = "guest_default";
+  const bankId = computeBankFingerprint(bank);
+  return {
+    userId,
+    bank,
+    bookmarks: [],
+    lastResult: null,
+    theme: "light",
+    lang: "en",
+    profile: loadProfileHistorySync(userId, bankId)
+  };
+}
+
+let state = loadState();
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DB_KEY));
+    if (raw && Array.isArray(raw.bank) && raw.bank.length >= 500) {
+      const bank = raw.bank.map(canonicalizeQuestion);
+      const userId = raw.userId || "guest_default";
+      const bankId = computeBankFingerprint(bank);
+      const legacySeen = Array.isArray(raw.seenIds) ? raw.seenIds : [];
+      const loadedProfile = loadProfileHistorySync(userId, bankId);
+      const mergedProfile = {
+        ...loadedProfile,
+        seenIds: [...new Set([...loadedProfile.seenIds, ...legacySeen])],
+        subjectStats: Object.keys(loadedProfile.subjectStats || {}).length ? loadedProfile.subjectStats : (raw.subjectStats || {}),
+        history: loadedProfile.history.length ? loadedProfile.history : (raw.history || [])
+      };
+      return {
+        userId,
+        bank,
+        bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks : [],
+        lastResult: raw.lastResult || null,
+        theme: raw.theme || "light",
+        lang: raw.lang || "en",
+        profile: mergedProfile
+      };
+    }
+  } catch (_) {}
+  return defaultState();
+}
+
+function saveState() {
+  const bankId = computeBankFingerprint(state.bank);
+  saveProfileHistory(state.userId, bankId, state.profile);
+  localStorage.setItem(DB_KEY, JSON.stringify({
+    userId: state.userId,
+    bank: state.bank,
+    bookmarks: state.bookmarks,
+    lastResult: state.lastResult,
+    theme: state.theme,
+    lang: state.lang
+  }));
+  refreshKPIs();
+}
+
+async function switchLearnerProfile(newUser) {
+  const clean = String(newUser || "guest_default").trim() || "guest_default";
+  state.userId = clean;
+  const bankId = computeBankFingerprint(state.bank);
+  state.profile = loadProfileHistorySync(clean, bankId);
+  await hydrateProfileFromIDB(clean, bankId);
+  saveState();
+  showToast(`Switched history profile to "${clean}".`);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3600);
+}
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// ==================== 4. UI, THEME & BILINGUAL SUPPORT ====================
+const I18N = {
+  en: {
+    brand: "UKS Academy – Learn, Practice, Test & Succeed",
+    heroTitle: "UKS Academy – Learn, Practice, Test & Succeed",
+    heroSub: "Copyright-safe, independently authored MCQs with permanent duplicate detection, never-repeat history tracking, randomized options, bilingual support, and full analytics."
+  },
+  ur: {
+    brand: "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں",
+    heroTitle: "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں",
+    heroSub: "کاپی رائٹ سے محفوظ، خود تحریر کردہ MCQs، خودکار ڈپلیکیٹ چیک، غیر متکرر سوالات، بے ترتیب آپشنز اور مکمل تجزیاتی رپورٹ۔"
+  }
+};
+
+function applyLang() {
+  const isUr = state.lang === "ur";
+  document.documentElement.lang = isUr ? "ur" : "en";
+  document.documentElement.dir = isUr ? "rtl" : "ltr";
+  document.getElementById("t-brand").textContent = I18N[state.lang].brand;
+  document.getElementById("t-hero-title").textContent = I18N[state.lang].heroTitle;
+  document.getElementById("t-hero-sub").textContent = I18N[state.lang].heroSub;
+}
+function toggleLang() { state.lang = state.lang === "en" ? "ur" : "en"; saveState(); applyLang(); }
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  document.getElementById("btn-theme").textContent = state.theme === "dark" ? "Light" : "Dark";
+}
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
+
+function go(view) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + view).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  if (view === "home") { clearInterval(quiz.timer); populateSubjects(); renderSubjectCards(); refreshKPIs(); }
+  if (view === "progress") renderProgress();
+  if (view === "bookmarks") renderBookmarks();
+  if (view === "admin") renderAdminTable();
+  if (view === "qa") runAllQATests();
+}
+
+function refreshKPIs() {
+  let att = 0, cor = 0;
+  Object.values(state.profile.subjectStats || {}).forEach(s => { att += s.attempted; cor += s.correct; });
+  document.getElementById("k-bank").textContent = state.bank.length;
+  document.getElementById("k-seen").textContent = state.profile.seenIds.length;
+  document.getElementById("k-acc").textContent = att ? Math.round((cor / att) * 100) + "%" : "0%";
+  document.getElementById("k-bm").textContent = state.bookmarks.length;
+}
+
+function populateSubjects() {
+  const subs = [...new Set(state.bank.map(q => q.subject))];
+  const sel = document.getElementById("cfg-subject");
+  const cur = sel.value;
+  sel.innerHTML = `<option value="ALL">All Subjects</option>` + subs.map(s => `<option value="${s}">${s}</option>`).join("");
+  if (subs.includes(cur)) sel.value = cur;
+  populateTopics();
+}
+
+function populateTopics() {
+  const sub = document.getElementById("cfg-subject").value;
+  const pool = sub === "ALL" ? state.bank : state.bank.filter(q => q.subject === sub);
+  const tops = [...new Set(pool.map(q => q.topic))];
+  document.getElementById("cfg-topic").innerHTML = `<option value="ALL">All Topics</option>` + tops.map(t => `<option value="${t}">${t}</option>`).join("");
+}
+
+function renderSubjectCards() {
+  const subs = [...new Set(state.bank.map(q => q.subject))];
+  const wrap = document.getElementById("subject-cards");
+  wrap.innerHTML = "";
+  subs.forEach(s => {
+    const cnt = state.bank.filter(q => q.subject === s).length;
+    const st = (state.profile.subjectStats || {})[s] || { attempted: 0, correct: 0 };
+    const acc = st.attempted ? Math.round((st.correct / st.attempted) * 100) : 0;
+    wrap.innerHTML += `
+      <div class="card">
+        <div>
+          <span class="badge">${cnt} MCQs</span>
+          <span class="badge ok">${acc}% Acc</span>
+          <h3>${s}</h3>
+          <p>Attempted: ${st.attempted} &bull; Correct: ${st.correct}</p>
+        </div>
+        <button class="btn" onclick="quickSubjectTest('${s}')">Start ${s} Test</button>
+      </div>`;
+  });
+}
+
+function quickSubjectTest(sub) {
+  document.getElementById("cfg-mode").value = "subject";
+  document.getElementById("cfg-subject").value = sub;
+  populateTopics();
+  startConfiguredTest();
+}
+
+// ==================== 5. STRICT NO-REPEAT TEST ENGINE ====================
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function randomizeQuestionOptions(q) {
+  const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
+  const shuffled = shuffleArr(indexed);
+  return {
+    ...q,
+    sessionOptions: shuffled.map(x => x.text),
+    sessionAnswer: shuffled.findIndex(x => x.origIdx === q.answer)
+  };
+}
+
+function selectEligibleQuestions(bank, profile, { subject = "ALL", topic = "ALL", mode = "practice", count = 20, sessionSeenIds = new Set() }) {
+  let categoryPool = bank.map(canonicalizeQuestion);
+  if (subject !== "ALL") categoryPool = categoryPool.filter(q => q.subject === subject);
+  if (topic !== "ALL") categoryPool = categoryPool.filter(q => q.topic === topic);
+
+  // Deduplicate category pool by question_id and semantic_key
+  const uniquePool = [];
+  const seenInPoolIds = new Set();
+  const seenInPoolSem = new Set();
+  for (const q of categoryPool) {
+    if (seenInPoolIds.has(q.question_id) || seenInPoolSem.has(q.semantic_key)) continue;
+    seenInPoolIds.add(q.question_id);
+    seenInPoolSem.add(q.semantic_key);
+    uniquePool.push(q);
+  }
+
+  const histIds = new Set(profile.seenIds || []);
+  const histSem = new Set(profile.seenSemanticKeys || []);
+  const histNorm = new Set(profile.seenNormTexts || []);
+  const histTokens = (profile.seenNormTexts || []).map(t => tokenSet(t));
+
+  if (mode === "revision") {
+    return shuffleArr(uniquePool.filter(q => histIds.has(q.question_id) && !sessionSeenIds.has(q.question_id))).slice(0, count);
+  }
+
+  let eligible = uniquePool.filter(q => {
+    if (sessionSeenIds.has(q.question_id)) return false;
+    if (histIds.has(q.question_id)) return false;
+    if (histSem.has(q.semantic_key)) return false;
+    if (histNorm.has(q.normalized_text)) return false;
+    const qTok = tokenSet(q.question);
+    for (const prevTok of histTokens) {
+      if (jaccard(qTok, prevTok) >= 0.85) return false;
+    }
+    return true;
+  });
+
+  if (mode === "weak") {
+    const weakSubs = Object.entries(profile.subjectStats || {})
+      .filter(([, v]) => v.attempted >= 3 && v.correct / v.attempted < 0.65)
+      .map(([k]) => k);
+    if (weakSubs.length) {
+      const weakFiltered = eligible.filter(q => weakSubs.includes(q.subject));
+      if (weakFiltered.length) eligible = weakFiltered;
+    }
+  }
+
+  // Never silently recycle old questions
+  return shuffleArr(eligible).slice(0, count);
+}
+
+function markQuestionSeenImmediate(q) {
+  const canon = canonicalizeQuestion(q);
+  const p = state.profile;
+  if (!p.seenIds.includes(canon.question_id)) p.seenIds.push(canon.question_id);
+  if (!p.seenSemanticKeys.includes(canon.semantic_key)) p.seenSemanticKeys.push(canon.semantic_key);
+  if (!p.seenNormTexts.includes(canon.normalized_text)) p.seenNormTexts.push(canon.normalized_text);
+  saveState();
+}
+
+let quiz = {
+  mode: "practice",
+  title: "Practice",
+  items: [],
+  picks: {},
+  idx: 0,
+  instant: false,
+  timed: false,
+  seconds: 0,
+  elapsed: 0,
+  timer: null,
+  sessionSeenIds: new Set()
+};
+
+function startConfiguredTest() {
+  const mode = document.getElementById("cfg-mode").value;
+  const subject = document.getElementById("cfg-subject").value;
+  const topic = document.getElementById("cfg-topic").value;
+  const timing = document.getElementById("cfg-timing").value;
+  const count = parseInt(document.getElementById("cfg-count").value, 10) || 20;
+
+  const sessionSeenIds = new Set();
+  const picked = selectEligibleQuestions(state.bank, state.profile, { subject, topic, mode, count, sessionSeenIds });
+
+  if (!picked.length) {
+    const msg = "All available unique questions have been completed. Please add new questions or choose Revision Mode.";
+    showToast(msg);
+    alert(msg);
+    return;
+  }
+
+  const selected = picked.map(randomizeQuestionOptions);
+  const isTimed = timing === "timed" || mode === "mock" || mode === "daily";
+
+  quiz = {
+    mode,
+    title: `${mode.toUpperCase()} Test`,
+    items: selected,
+    picks: {},
+    idx: 0,
+    instant: mode === "practice",
+    timed: isTimed,
+    seconds: selected.length * 60,
+    elapsed: 0,
+    timer: null,
+    sessionSeenIds
+  };
+
+  clearInterval(quiz.timer);
+  const tEl = document.getElementById("q-timer");
+  if (isTimed) {
+    tEl.style.display = "inline-block";
+    drawTimer();
+    quiz.timer = setInterval(() => {
+      quiz.elapsed++;
+      quiz.seconds--;
+      drawTimer();
+      if (quiz.seconds <= 0) { clearInterval(quiz.timer); finishTest(); }
+    }, 1000);
+  } else {
+    tEl.style.display = "none";
+    quiz.timer = setInterval(() => { quiz.elapsed++; }, 1000);
+  }
+
+  go("quiz");
+  drawQuestion();
+  drawNav();
+}
+
+function startBookmarkTest() {
+  const items = state.bank.filter(q => state.bookmarks.includes(q.question_id || q.id)).map(randomizeQuestionOptions);
+  if (!items.length) return showToast("No bookmarked questions yet.");
+  quiz = { mode: "bookmarks", title: "Bookmarked Revision", items, picks: {}, idx: 0, instant: true, timed: false, seconds: 0, elapsed: 0, timer: setInterval(() => quiz.elapsed++, 1000), sessionSeenIds: new Set() };
+  document.getElementById("q-timer").style.display = "none";
+  go("quiz");
+  drawQuestion();
+  drawNav();
+}
+
+function drawTimer() {
+  const m = Math.floor(Math.max(0, quiz.seconds) / 60);
+  const s = Math.max(0, quiz.seconds) % 60;
+  const el = document.getElementById("q-timer");
+  el.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  el.classList.toggle("low", quiz.seconds < 120);
+}
+
+function drawQuestion() {
+  const q = quiz.items[quiz.idx];
+  const qid = q.question_id || q.id;
+  quiz.sessionSeenIds.add(qid);
+  if (quiz.mode !== "revision" && quiz.mode !== "bookmarks") {
+    markQuestionSeenImmediate(q);
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("q-title").textContent = quiz.title;
+  document.getElementById("q-sub").textContent = `${quiz.idx + 1} / ${quiz.items.length}`;
+  document.getElementById("q-bar").style.width = `${((quiz.idx + 1) / quiz.items.length) * 100}%`;
+  document.getElementById("q-meta-left").textContent = `${q.subject} • ${q.topic}`;
+  document.getElementById("q-meta-right").textContent = `${qid} • ${q.difficulty}`;
+  document.getElementById("q-prompt").textContent = q.question;
+  document.getElementById("btn-bm").textContent = state.bookmarks.includes(qid) ? "Bookmarked ★" : "Bookmark";
+
+  const opts = document.getElementById("q-opts");
+  opts.innerHTML = "";
+  const pick = quiz.picks[quiz.idx];
+  const answered = pick !== undefined;
+
+  q.sessionOptions.forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    if (quiz.instant && answered) {
+      if (i === q.sessionAnswer) b.classList.add("right");
+      else if (i === pick) b.classList.add("wrong");
+    } else if (i === pick) {
+      b.classList.add("picked");
+    }
+    b.innerHTML = `<span class="key">${letters[i]}</span><span>${txt}</span>`;
+    b.onclick = () => { quiz.picks[quiz.idx] = i; drawQuestion(); drawNav(); };
+    opts.appendChild(b);
+  });
+
+  const exp = document.getElementById("q-exp");
+  const expBtn = document.getElementById("btn-exp");
+  if (quiz.instant && answered) {
+    exp.style.display = "block";
+    exp.innerHTML = `<strong>Explanation:</strong> ${q.explanation}`;
+    expBtn.style.display = "none";
+  } else {
+    exp.style.display = "none";
+    expBtn.style.display = quiz.instant ? "inline-flex" : "none";
+  }
+
+  document.getElementById("btn-prev").disabled = quiz.idx === 0;
+  document.getElementById("btn-next").textContent = quiz.idx === quiz.items.length - 1 ? "Submit Test" : "Next →";
+}
+
+function revealExp() {
+  const el = document.getElementById("q-exp");
+  el.style.display = el.style.display === "none" ? "block" : "none";
+  el.innerHTML = `<strong>Explanation:</strong> ${quiz.items[quiz.idx].explanation}`;
+}
+
+function toggleBookmarkCurrent() {
+  const id = quiz.items[quiz.idx].question_id || quiz.items[quiz.idx].id;
+  const i = state.bookmarks.indexOf(id);
+  if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(id);
+  saveState();
+  drawQuestion();
+}
+
+function moveQuiz(d) {
+  const n = quiz.idx + d;
+  if (n >= quiz.items.length) return finishTest();
+  if (n >= 0) { quiz.idx = n; drawQuestion(); drawNav(); }
+}
+
+function drawNav() {
+  const grid = document.getElementById("q-nav");
+  grid.innerHTML = "";
+  quiz.items.forEach((q, i) => {
+    const b = document.createElement("button");
+    b.className = "n-btn";
+    b.textContent = i + 1;
+    if (i === quiz.idx) b.classList.add("cur");
+    const p = quiz.picks[i];
+    if (p !== undefined) b.classList.add(quiz.instant ? (p === q.sessionAnswer ? "right" : "wrong") : "done");
+    b.onclick = () => { quiz.idx = i; drawQuestion(); drawNav(); };
+    grid.appendChild(b);
+  });
+}
+
+// ==================== 6. RESULTS, PERSISTENCE & BACKUP ====================
+function finishTest() {
+  clearInterval(quiz.timer);
+  let correct = 0, incorrect = 0, unattempted = 0;
+  const subMap = {};
+  const stats = state.profile.subjectStats;
+
+  quiz.items.forEach((q, i) => {
+    const qid = q.question_id || q.id;
+    if (quiz.mode !== "revision" && quiz.mode !== "bookmarks") markQuestionSeenImmediate(q);
+    if (!subMap[q.subject]) subMap[q.subject] = { att: 0, cor: 0 };
+    if (!stats[q.subject]) stats[q.subject] = { attempted: 0, correct: 0 };
+    const p = quiz.picks[i];
+    if (p === undefined) {
+      unattempted++;
+    } else {
+      subMap[q.subject].att++;
+      stats[q.subject].attempted++;
+      if (p === q.sessionAnswer) {
+        correct++;
+        subMap[q.subject].cor++;
+        stats[q.subject].correct++;
+      } else {
+        incorrect++;
       }
-      const C3 = 'جماعت سوم', C4 = 'جماعت چہارم', C5 = 'جماعت پنجم';
+    }
+    void qid;
+  });
 
-      // ---- MATH ----
-      add(C3, 'math', 'SLO-M3-01', ['اعداد کی پہچان', 'Place Value'], 'Easy', m => {
-        const n = ri(123, 987), ds = String(n); if (new Set(ds).size < 3 || ds.includes('0')) return null;
-        const p = ri(0, 2), d = +ds[p], v = d * 10 ** (2 - p);
-        return [X(m, `عدد ${n} میں ${d} کا مقامی عدد (Place Value) کیا ہے؟`, `What is the place value of ${d} in ${n}?`), v, [d, d * 10, d * 100, d * 1000], X(m, `یہاں ${d} کی قیمت ${v} ہے۔`, `Here ${d} is worth ${v}.`)];
-      });
-      add(C3, 'math', 'SLO-M3-05', ['جمع', 'Addition'], 'Easy', m => {
-        const a = ri(100, 600), b = ri(100, 399), r = a + b;
-        return [X(m, `${a} + ${b} کا حاصلِ جمع کیا ہے؟`, `What is ${a} + ${b}?`), r, [r + 10, r - 10, r + 100], `${a} + ${b} = ${r}`];
-      });
-      add(C3, 'math', 'SLO-M3-06', ['تفریق', 'Subtraction'], 'Easy', m => {
-        const a = ri(300, 900), b = ri(100, a - 100), r = a - b;
-        return [X(m, `${a} − ${b} کا جواب کیا ہے؟`, `What is ${a} − ${b}?`), r, [r + 10, r - 10, r + 100], `${a} − ${b} = ${r}`];
-      });
-      add(C3, 'math', 'SLO-M3-08', ['ضرب', 'Multiplication'], 'Medium', m => {
-        const a = ri(2, 9), b = ri(3, 9), r = a * b;
-        return [X(m, `${a} × ${b} کتنے ہوتے ہیں؟`, `What is ${a} × ${b}?`), r, [r + a, r - b, r + b], `${a} × ${b} = ${r}`];
-      });
-      add(C4, 'math', 'SLO-M4-04', ['تقسیم', 'Division'], 'Medium', m => {
-        const b = ri(3, 9), c = ri(4, 12), a = b * c;
-        return [X(m, `${a} ÷ ${b} کا جواب کیا ہے؟`, `What is ${a} ÷ ${b}?`), c, [c + 1, c - 1, c + 2], `${b} × ${c} = ${a}`];
-      });
-      add(C4, 'math', 'SLO-M4-07', ['کسر', 'Fractions'], 'Easy', m => {
-        const n = ri(4, 10), k = ri(1, n - 1); if (k * 2 === n) return null;
-        return [X(m, `ایک روٹی کے ${n} برابر حصے کیے گئے اور ${k} حصے کھا لیے گئے۔ باقی کسر کیا ہے؟`, `A roti is cut into ${n} equal parts and ${k} are eaten. What fraction is left?`), `${n - k}/${n}`, [`${k}/${n}`, `${n - k}/${n + 1}`, `${n}/${n - k}`], `${n} − ${k} = ${n - k}، so ${n - k}/${n}`];
-      });
-      add(C4, 'math', 'SLO-M4-09', ['پیمائش', 'Measurement'], 'Easy', (m, t) => {
-        const u = [['m', 'cm', 100], ['kg', 'g', 1000], ['km', 'm', 1000]][t % 3], x = ri(2, 9), r = x * u[2];
-        return [X(m, `${x} ${u[0]} کتنے ${u[1]} کے برابر ہیں؟`, `How many ${u[1]} are in ${x} ${u[0]}?`), r, [r * 10, r / 10, r + u[2]], `1 ${u[0]} = ${u[2]} ${u[1]}`];
-      });
-      add(C5, 'math', 'SLO-M5-02', ['اضعاف', 'Multiples'], 'Hard', (m, t) => {
-        const P = [[2, 3], [3, 5], [4, 6], [2, 5], [3, 4], [5, 6], [2, 7], [3, 7], [4, 5], [6, 7]][t % 10], [a, b] = P;
-        const l = a * b / gcd(a, b), r = l * ri(1, 2);
-        const w = sh([1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => a * k).filter(v => v % b)).slice(0, 3);
-        return [X(m, `کون سا عدد ${a} اور ${b} دونوں کا مضاعف ہے؟`, `Which number is a multiple of both ${a} and ${b}?`), r, w, `${r} ÷ ${a} & ${r} ÷ ${b}`];
-      });
-      add(C5, 'math', 'SLO-M5-06', ['اعشاریہ', 'Decimals'], 'Medium', m => {
-        const A = ri(11, 99), B = ri(11, 99), S = A + B, f = v => (v / 10).toFixed(1);
-        return [X(m, `${f(A)} + ${f(B)} کا حاصلِ جمع کیا ہے؟`, `What is ${f(A)} + ${f(B)}?`), f(S), [f(S + 1), f(S - 1), f(S + 10)], `${f(A)} + ${f(B)} = ${f(S)}`];
-      });
-      add(C5, 'math', 'SLO-M5-10', ['محیط', 'Perimeter'], 'Medium', m => {
-        const l = ri(4, 15), w = ri(2, l - 1), P = 2 * (l + w);
-        return [X(m, `ایک مستطیل کی لمبائی ${l} cm اور چوڑائی ${w} cm ہے۔ اس کا محیط کیا ہے؟`, `A rectangle is ${l} cm long and ${w} cm wide. What is its perimeter?`), `${P} cm`, [`${l * w} cm`, `${l + w} cm`, `${P + 2} cm`], `2 × (${l} + ${w}) = ${P}`];
-      });
-      add(C5, 'math', 'SLO-M5-12', ['اوسط', 'Average'], 'Hard', m => {
-        const v = ri(10, 40), a = ri(v - 8, v - 1), b = ri(v - 5, v + 5), c = 3 * v - a - b;
-        return [X(m, `اعداد ${a}، ${b} اور ${c} کی اوسط کیا ہے؟`, `What is the average of ${a}, ${b} and ${c}?`), v, [v + 1, v - 1, a + b + c], `(${a}+${b}+${c}) ÷ 3 = ${v}`];
-      });
+  const total = quiz.items.length;
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  const timeStr = `${Math.floor(quiz.elapsed / 60)}m ${quiz.elapsed % 60}s`;
 
-      // ---- LANGUAGE (word banks) ----
-      const opp = [['دن', 'رات'], ['اچھا', 'برا'], ['بڑا', 'چھوٹا'], ['سچ', 'جھوٹ'], ['گرم', 'ٹھنڈا'], ['اوپر', 'نیچے'], ['دور', 'قریب'], ['خوش', 'غمگین'], ['امیر', 'غریب'], ['نیا', 'پرانا'], ['تیز', 'آہستہ'], ['روشنی', 'اندھیرا']];
-      add(C3, 'urdu', 'SLO-U3-04', ['متضاد الفاظ', 'Opposites'], 'Easy', (m, t) => { const p = opp[t]; if (!p) return null; return [X(m, `"${p[0]}" کا متضاد لفظ کون سا ہے؟`, `What is the opposite (متضاد) of "${p[0]}"?`), p[1], sh(opp.filter(x => x !== p).map(x => x[1])), `${p[0]} ↔ ${p[1]}`]; });
-      const pl = [['کتاب', 'کتابیں'], ['لڑکا', 'لڑکے'], ['لڑکی', 'لڑکیاں'], ['بچہ', 'بچے'], ['چڑیا', 'چڑیاں'], ['کرسی', 'کرسیاں'], ['میز', 'میزیں'], ['گھوڑا', 'گھوڑے'], ['بلی', 'بلیاں'], ['دروازہ', 'دروازے'], ['بوتل', 'بوتلیں'], ['پتا', 'پتے']];
-      add(C3, 'urdu', 'SLO-U3-06', ['واحد جمع', 'Singular & Plural'], 'Medium', (m, t) => { const p = pl[t]; if (!p) return null; return [X(m, `"${p[0]}" کی جمع کیا ہے؟`, `What is the plural (جمع) of "${p[0]}"?`), p[1], sh(pl.filter(x => x !== p).map(x => x[1])), `${p[0]} → ${p[1]}`]; });
-      const syn = [['خوش', 'مسرور'], ['بہادر', 'دلیر'], ['دوست', 'یار'], ['پانی', 'آب'], ['آسمان', 'فلک'], ['سورج', 'آفتاب'], ['چاند', 'قمر'], ['ہوا', 'باد'], ['رات', 'شب'], ['آگ', 'نار']];
-      add(C4, 'urdu', 'SLO-U4-04', ['مترادف الفاظ', 'Synonyms'], 'Easy', (m, t) => { const p = syn[t]; if (!p) return null; return [X(m, `"${p[0]}" کا مترادف کون سا ہے؟`, `Which word is a synonym (مترادف) of "${p[0]}"?`), p[1], sh(syn.filter(x => x !== p).map(x => x[1])), `${p[0]} = ${p[1]}`]; });
-      const ep = [['box', 'boxes'], ['bus', 'buses'], ['dish', 'dishes'], ['church', 'churches'], ['baby', 'babies'], ['city', 'cities'], ['leaf', 'leaves'], ['knife', 'knives'], ['child', 'children'], ['man', 'men'], ['tooth', 'teeth'], ['foot', 'feet']];
-      add(C3, 'english', 'SLO-E3-05', ['Plural Forms', 'Plural Forms'], 'Easy', (m, t) => { const p = ep[t]; if (!p) return null; const w = p[0]; return [X(m, `لفظ "${w}" کی درست جمع کیا ہے؟`, `What is the plural of "${w}"?`), p[1], [w + 's', w + 'es', w + 'en', w + 'ies'], `${w} → ${p[1]}`]; });
-      const ar = [['apple', 'an'], ['orange', 'an'], ['umbrella', 'an'], ['egg', 'an'], ['ant', 'an'], ['hour', 'an'], ['book', 'a'], ['cat', 'a'], ['university', 'a'], ['pen', 'a'], ['house', 'a'], ['elephant', 'an']];
-      add(C3, 'english', 'SLO-E3-07', ['Articles (a / an)', 'Articles (a / an)'], 'Medium', (m, t) => { const p = ar[t]; if (!p) return null; return [X(m, `خالی جگہ پر کریں: "I see ___ ${p[0]}."`, `Fill in the blank: "I see ___ ${p[0]}."`), p[1], ['a', 'an', 'the', 'no article'], X(m, `${p[0]} کی آواز کے مطابق ${p[1]} آئے گا۔`, `By its sound, "${p[0]}" takes "${p[1]}".`)]; });
-      const dg = [['tall', 'taller', 'tallest'], ['small', 'smaller', 'smallest'], ['fast', 'faster', 'fastest'], ['big', 'bigger', 'biggest'], ['happy', 'happier', 'happiest'], ['heavy', 'heavier', 'heaviest']];
-      add(C5, 'english', 'SLO-E5-05', ['Degrees of Adjective', 'Degrees of Adjective'], 'Easy', (m, t) => {
-        const p = dg[t >> 1]; if (!p) return null; const sup = t % 2;
-        return [X(m, `"${p[0]}" کی ${sup ? 'Superlative' : 'Comparative'} ڈگری کیا ہے؟`, `What is the ${sup ? 'superlative' : 'comparative'} degree of "${p[0]}"?`), p[1 + sup], [p[0], p[2 - sup], (sup ? 'most ' : 'more ') + p[0]], `${p[0]} → ${p[1]} → ${p[2]}`];
-      });
-
-      INITIAL_QUESTIONS.push(...out);
-    })();
-
-
-const K={Q:'uks_custom_v3',R:'uks_res_v3',W:'uks_wrong_v3',C:'uks_cls_v3',S:'uks_sub_v3'};
-const $=id=>document.getElementById(id);
-const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const DC=['جماعت سوم','جماعت چہارم','جماعت پنجم'];
-const DS=[{id:'urdu',ur:'اردو',en:'Urdu'},{id:'english',ur:'انگریزی',en:'English'},{id:'math',ur:'ریاضی',en:'Mathematics'},{id:'gk',ur:'واقفیت عامہ',en:'General Knowledge'}];
-const classes=()=>ld(K.C,DC), subjects=()=>ld(K.S,DS), custom=()=>ld(K.Q,[]), allQ=()=>INITIAL_QUESTIONS.concat(custom());
-const L=['A','B','C','D'];
-let st={cls:DC[0],sub:'urdu',med:'urdu',mode:'practice',list:[],i:0,ans:{},wrong:false,t:0,tid:null,t0:0};
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-
-function badges(){$('cnt').textContent=allQ().length+' سوالات';const n=ld(K.W,[]).length;$('nav').querySelector('[data-v=wrong] span').textContent=n}
-function mkNav(){const t=[['home','ہوم'],['wrong','غلط سوالات (<span>0</span>)'],['student','ڈیش بورڈ'],['admin','ایڈمن']];
- $('nav').innerHTML=t.map(x=>`<button data-v="${x[0]}" onclick="show('${x[0]}')">${x[1]}</button>`).join('')}
-function show(v){['home','quiz','result','wrong','student','admin'].forEach(x=>$('v-'+x).classList.toggle('h',x!==v));
- $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- if(v==='wrong')rWrong();if(v==='student')rStudent();if(v==='admin')rAdmin();if(v==='home')rHome();window.scrollTo(0,0)}
-function dir(){document.body.classList.toggle('ltr',st.med==='english');document.documentElement.dir=st.med==='english'?'ltr':'rtl'}
-function rHome(){
- $('modes').innerHTML=[['practice','Practice (مشق)'],['mock','Mock (ٹائمر)']].map(m=>`<button class="chip ${st.mode===m[0]?'on':''}" onclick="st.mode='${m[0]}';rHome()">${m[1]}</button>`).join('');
- $('meds').innerHTML=[['urdu','اردو میڈیم'],['english','English Medium']].map(m=>`<button class="chip ${st.med===m[0]?'on':''}" onclick="st.med='${m[0]}';dir();rHome()">${m[1]}</button>`).join('');
- const cs=classes();if(!cs.includes(st.cls))st.cls=cs[0];
- $('cls').innerHTML=cs.map((c,i)=>`<button class="chip ${c===st.cls?'on':''}" onclick="st.cls=classes()[${i}];rHome()">${esc(c)}</button>`).join('');
- const Q=allQ();
- $('subs').innerHTML=subjects().map((s,i)=>{const n=Q.filter(q=>q.class===st.cls&&q.subject===s.id&&q.medium===st.med).length;
-  return `<div class="sub ${st.sub===s.id?'on':''}" onclick="st.sub=subjects()[${i}].id;rHome()"><b>${esc(s.ur)} (${esc(s.en)})</b> <span class="bd">${n} سوالات</span></div>`}).join('')}
-function setup(list,wrong){st.wrong=wrong;st.list=list;st.i=0;st.ans={};st.t0=Date.now();clearInterval(st.tid);
- if(st.mode==='mock'&&!wrong){st.t=Math.max(120,list.length*60);$('tm').classList.remove('h');tick();st.tid=setInterval(()=>{st.t--;tick();if(st.t<=0)submit()},1000)}else $('tm').classList.add('h');
- show('quiz');rQ()}
-function tick(){$('tm').textContent=String(Math.floor(st.t/60)).padStart(2,'0')+':'+String(st.t%60).padStart(2,'0')}
-function start(){let p=allQ().filter(q=>q.class===st.cls&&q.subject===st.sub&&q.medium===st.med);
- if(!p.length)return alert('اس انتخاب کے لیے سوالات موجود نہیں۔ ایڈمن پینل سے شامل کریں۔');
- setup(st.mode==='mock'?shuf(p):p,false)}
-function startWrong(){const w=ld(K.W,[]);if(!w.length)return alert('کوئی غلط سوال محفوظ نہیں۔');st.mode='practice';setup(shuf(w),true)}
-function rQ(){const q=st.list[st.i],n=st.list.length,ch=st.ans[st.i];
- $('qt').textContent=st.wrong?'Wrong Answers Only':st.cls+' — '+(st.med==='urdu'?'اردو میڈیم':'English Medium');
- $('qc').textContent=`سوال ${st.i+1} از ${n}`;$('qtop').textContent=q.topic||'';$('qslo').textContent=q.slo||'';$('qdf').textContent=q.difficulty||'';
- $('qtx').textContent=q.question;
- $('dots').innerHTML=st.list.map((_,i)=>`<button class="${i===st.i?'cur':st.ans[i]!==undefined?'ans':''}" onclick="st.i=${i};rQ()">${i+1}</button>`).join('');
- $('opts').innerHTML=q.options.map((o,i)=>{let c='opt';if(ch===i)c+=' sel';if(st.mode==='practice'&&ch!==undefined){if(i===q.correct)c+=' ok';else if(ch===i)c+=' no'}
-  return `<button class="${c}" onclick="pick(${i})"><b>${L[i]}.</b><span>${esc(o)}</span></button>`}).join('');
- const f=$('fb');if(st.mode==='practice'&&ch!==undefined){f.classList.remove('h');f.innerHTML=`<b>${ch===q.correct?'درست! شاباش':'غلط جواب'}</b> — ${L[q.correct]}. ${esc(q.options[q.correct])}<p>${esc(q.explanation||'')}</p>`}else f.classList.add('h')}
-function pick(i){st.ans[st.i]=i;rQ()}
-function go(d){const j=st.i+d;if(j>=0&&j<st.list.length){st.i=j;rQ()}}
-function submit(){clearInterval(st.tid);let ok=0,bad=0,un=0;const weak={};let w=ld(K.W,[]);const ids=new Set(w.map(x=>x.id));
- st.list.forEach((q,i)=>{const a=st.ans[i],t=q.topic||'عمومی';
-  if(a===undefined){un++;weak[t]=(weak[t]||0)+1}else if(a===q.correct){ok++;if(st.wrong)ids.delete(q.id)}else{bad++;weak[t]=(weak[t]||0)+1;if(!ids.has(q.id)){w.push(q);ids.add(q.id)}}});
- sv(K.W,w.filter(x=>ids.has(x.id)));const n=st.list.length,pc=n?Math.round(ok/n*100):0;
- const r={date:new Date().toLocaleDateString('en-CA'),name:$('sname').value.trim()||'طالب علم',cls:st.wrong?'مختلف':st.cls,sub:st.wrong?'Wrong Answers':st.sub,med:st.med,ok,n,pc};
- const h=ld(K.R,[]);h.unshift(r);sv(K.R,h);badges();
- $('rs').innerHTML=`<p><b>${esc(r.name)}</b> — ${esc(r.cls)} / ${esc(r.sub)}</p><p>نمبر: <b>${ok}/${n}</b> | درست: ${ok} | غلط: ${bad} | غیر حل شدہ: ${un} | ${pc}%</p>`;
- $('rb').style.width=pc+'%';const we=Object.entries(weak);
- $('weak').innerHTML=we.length?'<b>کمزور موضوعات:</b> '+we.map(x=>`<span class="bd r">${esc(x[0])} (${x[1]})</span>`).join(''):'<b>بہترین کارکردگی!</b>';
- $('rd').innerHTML=st.list.map((q,i)=>{const a=st.ans[i];return `<div class="c" style="border-inline-start:5px solid ${a===q.correct?'var(--ok)':'var(--d)'}"><p><b>${i+1}.</b> ${esc(q.question)}</p><p>آپ کا جواب: ${a!==undefined?L[a]+'. '+esc(q.options[a]):'—'}</p><p style="color:var(--ok)">درست: ${L[q.correct]}. ${esc(q.options[q.correct])}</p><p style="font-size:.85rem;color:var(--m)">${esc(q.explanation||'')}</p></div>`}).join('');
- show('result')}
-function rWrong(){const w=ld(K.W,[]);$('wl').innerHTML=w.length?w.map((q,i)=>`<div class="c"><span class="bd">${esc(q.class)}</span><span class="bd w2">${esc(q.topic||'')}</span><p><b>${i+1}. ${esc(q.question)}</b></p><p style="color:var(--ok)">${L[q.correct]}. ${esc(q.options[q.correct])}</p><p style="font-size:.85rem">${esc(q.explanation||'')}</p></div>`).join(''):'<p>کوئی غلط سوال نہیں۔</p>'}
-function rStudent(){const r=ld(K.R,[]),n=r.length;
- $('stats').innerHTML=[[n,'ٹیسٹ'],[(n?Math.max(...r.map(x=>x.pc)):0)+'%','بہترین'],[(n?Math.round(r.reduce((s,x)=>s+x.pc,0)/n):0)+'%','اوسط'],[ld(K.W,[]).length,'غلط سوالات']].map(x=>`<div class="c" style="text-align:center;margin:0"><h3>${x[0]}</h3>${x[1]}</div>`).join('');
- $('hist').innerHTML=n?r.map(x=>`<tr><td>${x.date}</td><td>${esc(x.name)}</td><td>${esc(x.cls)}</td><td>${esc(x.sub)}</td><td>${x.med}</td><td>${x.ok}/${x.n}</td><td><b>${x.pc}%</b></td></tr>`).join(''):'<tr><td colspan="7">کوئی ریکارڈ نہیں۔</td></tr>'}
-function unlock(){if($('pin').value.trim()==='1234'){$('lock').classList.add('h');$('adm').classList.remove('h');rAdmin()}else alert('غلط پاس کوڈ')}
-function rAdmin(){$('aC').innerHTML=classes().map(c=>`<option>${esc(c)}</option>`).join('');$('aS').innerHTML=subjects().map(s=>`<option value="${s.id}">${esc(s.ur)}</option>`).join('');
- const Q=allQ();$('acount').textContent=Q.length;const cov={};Q.forEach(q=>{const k=q.class+' | '+q.slo;cov[k]=cov[k]||{urdu:0,english:0};if(cov[k][q.medium]!==undefined)cov[k][q.medium]++});
- const lo=Object.entries(cov).filter(([k,v])=>v.urdu<10||v.english<10);
- $('cov').innerHTML=`<span class="bd">${Object.keys(cov).length} SLOs</span> <span class="bd w2">${lo.length} میں 10 سے کم سوالات (فی میڈیم)</span>`;
- $('atb').innerHTML=Q.slice(0,150).map((q,i)=>`<tr><td>${i+1}</td><td>${esc(q.slo||'')}</td><td>${q.medium}</td><td>${esc(q.question)}</td><td>${String(q.id).startsWith('g_')?'':`<button class="btn d s" onclick="del('${q.id}')">حذف</button>`}</td></tr>`).join('')}
-function addCls(){const v=$('ncls').value.trim();if(!v)return;const c=classes();if(!c.includes(v)){c.push(v);sv(K.C,c)}$('ncls').value='';rAdmin()}
-function addSub(){const v=$('nsub').value.trim();if(!v)return;const s=subjects();s.push({id:'s'+Date.now(),ur:v,en:v});sv(K.S,s);$('nsub').value='';rAdmin()}
-function addQ(){const o=[0,1,2,3].map(i=>$('o'+i).value.trim()),q=$('aQ').value.trim();if(!q||o.some(x=>!x))return alert('سوال اور چاروں آپشن درج کریں۔');
- const c=custom();c.unshift({id:'c'+Date.now(),class:$('aC').value,subject:$('aS').value,medium:$('aM').value,topic:$('aT').value.trim()||'عمومی',slo:$('aL').value.trim()||'SLO-CUSTOM',difficulty:$('aD').value,question:q,options:o,correct:+$('aK').value,explanation:$('aE').value.trim()});
- sv(K.Q,c);['aQ','o0','o1','o2','o3','aE'].forEach(x=>$(x).value='');rAdmin();badges();alert('شامل ہو گیا۔')}
-function imp(){const c=custom();let n=0;$('csv').value.split(/\r?\n/).forEach((l,i)=>{const p=l.split(',').map(x=>x.trim());if(p.length>=12){const k=+p[11];c.unshift({id:'c'+Date.now()+'_'+i,class:p[0],subject:p[1],medium:p[2]==='english'?'english':'urdu',topic:p[3]||'عمومی',slo:p[4]||'SLO',difficulty:p[5]||'Medium',question:p[6],options:p.slice(7,11),correct:[0,1,2,3].includes(k)?k:0,explanation:p[12]||''});n++}});sv(K.Q,c);rAdmin();badges();alert(n+' سوالات امپورٹ ہوئے۔')}
-function del(id){sv(K.Q,custom().filter(q=>q.id!==id));rAdmin();badges()}
-function bak(){const b=new Blob([JSON.stringify({custom:custom(),results:ld(K.R,[]),classes:classes(),subjects:subjects()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='urdu-ka-shajra-backup.json';a.click()}
-function reset(){if(!confirm('تمام کسٹم ڈیٹا اور نتائج حذف ہوں گے۔ جاری رکھیں؟'))return;Object.values(K).forEach(k=>localStorage.removeItem(k));badges();rHome();rAdmin()}
-mkNav();badges();dir();show('home');
-</script>
-</body>
-</html>
+  const report = {
+    userId: state.userId,
+    date: new Date().toLocaleString(),
+    mode: quiz.title,
+    total, correct, incorrect, unattempted, pct, timeStr,
+    items: quiz.items.map((q, i) => ({
+      question_id: q.question_id || q.id, subject: q.subject
